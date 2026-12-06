@@ -1,0 +1,289 @@
+{
+ "id": "swirly",
+ "name": "Swirly",
+ "kind": "kit",
+ "source": {
+  "title": "Swirly Drums",
+  "author": "Karoryfer Samples",
+  "licence": "CC0-1.0",
+  "repo": "https://github.com/sfzinstruments/karoryfer.swirly-drums",
+  "commit": "c40dafe0011cb2e54c0c220ff0fa308a11fc60f5"
+ },
+ "mics": {
+  "top": [
+   1.0,
+   0.0
+  ],
+  "btm": [
+   -0.5,
+   0.0
+  ],
+  "beater": [
+   1.0,
+   0.0
+  ],
+  "reso": [
+   0.7,
+   0.0
+  ]
+ },
+ "budget_s": 200,
+ "zones": [
+  {
+   "key": 36,
+   "name": "Kick",
+   "file": "Samples/kick_buzz/buzz_kick_with_snare_buzz_vl{vl}_rr{rr}.wav",
+   "max_s": 1.5,
+   "choke": 0,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    4,
+    7,
+    11
+   ]
+  },
+  {
+   "key": 37,
+   "name": "Side Stick",
+   "file": "Samples/snare_dig/snare_dig_vl{vl}_rr{rr}_{mic}.wav",
+   "max_s": 1.0,
+   "choke": 0,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "key": 38,
+   "name": "Snare",
+   "file": "Samples/snare_main/snare_hit_vl{vl}_rr{rr}_{mic}.wav",
+   "max_s": 1.5,
+   "choke": 0,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    4,
+    8,
+    12
+   ]
+  },
+  {
+   "key": 39,
+   "name": "Marching Kick",
+   "file": "Samples/marching_kick/marching_kick_vl{vl}_rr{rr}_{mic}.wav",
+   "max_s": 1.5,
+   "choke": 0,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    7,
+    15,
+    22
+   ]
+  },
+  {
+   "key": 40,
+   "name": "Snare Edge",
+   "file": "Samples/snare_edge/snare_edge_vl{vl}_rr{rr}_{mic}.wav",
+   "max_s": 1.5,
+   "choke": 0,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    3,
+    7,
+    10
+   ]
+  },
+  {
+   "key": 41,
+   "name": "Low Tom",
+   "file": "Samples/tom_floor/tom_floor_vl{vl}_rr{rr}.wav",
+   "max_s": 2.0,
+   "choke": 0,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    4,
+    8,
+    12
+   ]
+  },
+  {
+   "key": 42,
+   "name": "Closed Hat",
+   "file": "Samples/hat_closed/hh_closed_vl{vl}_rr{rr}.wav",
+   "max_s": 0.8,
+   "choke": 1,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    4,
+    8,
+    12
+   ]
+  },
+  {
+   "key": 43,
+   "name": "Cowbell",
+   "file": "Samples/cowbell/cowbell_vl{vl}_rr{rr}.wav",
+   "max_s": 1.0,
+   "choke": 0,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    3,
+    6,
+    9
+   ]
+  },
+  {
+   "key": 44,
+   "name": "Pedal Hat",
+   "file": "Samples/hat_foot/hh_foot_vl{vl}_rr{rr}.wav",
+   "max_s": 0.8,
+   "choke": 1,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    3,
+    6,
+    9
+   ]
+  },
+  {
+   "key": 45,
+   "name": "Mid Tom",
+   "file": "Samples/tom_mlow/tom_mlow_vl{vl}_rr{rr}.wav",
+   "max_s": 2.0,
+   "choke": 0,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    4,
+    8,
+    12
+   ]
+  },
+  {
+   "key": 46,
+   "name": "Open Hat",
+   "file": "Samples/hat_open/hh_open_vl{vl}_rr{rr}.wav",
+   "max_s": 2.0,
+   "choke": 1,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    5,
+    9,
+    14
+   ]
+  },
+  {
+   "key": 47,
+   "name": "China",
+   "file": "Samples/china/china_vl{vl}_rr{rr}.wav",
+   "max_s": 3.0,
+   "choke": 0,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    4,
+    8,
+    12
+   ]
+  },
+  {
+   "key": 48,
+   "name": "High Tom",
+   "file": "Samples/tom_mhi/tom_mhi_vl{vl}_rr{rr}.wav",
+   "max_s": 2.0,
+   "choke": 0,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    3,
+    7,
+    10
+   ]
+  },
+  {
+   "key": 49,
+   "name": "Crash",
+   "file": "Samples/crash/crash_vl{vl}_rr{rr}.wav",
+   "max_s": 4.0,
+   "choke": 0,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    4,
+    8,
+    12
+   ]
+  },
+  {
+   "key": 50,
+   "name": "Splash",
+   "file": "Samples/splash/splash_vl{vl}_rr{rr}.wav",
+   "max_s": 2.5,
+   "choke": 0,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    4,
+    8,
+    12
+   ]
+  },
+  {
+   "key": 51,
+   "name": "Ride",
+   "file": "Samples/ride/ride_vl{vl}_rr{rr}.wav",
+   "max_s": 4.0,
+   "choke": 0,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    5,
+    10,
+    15
+   ]
+  }
+ ]
+}

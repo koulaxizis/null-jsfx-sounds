@@ -1,0 +1,297 @@
+{
+ "id": "big-rusty",
+ "name": "Big Rusty",
+ "kind": "kit",
+ "source": {
+  "title": "Big Rusty Drums",
+  "author": "Karoryfer Samples",
+  "licence": "CC0-1.0",
+  "repo": "https://github.com/sfzinstruments/karoryfer.big-rusty-drums",
+  "commit": "f07ce00df34a46b6b08375be56fe116cf15782bc"
+ },
+ "mics": {
+  "cl": [
+   1.0,
+   0.0
+  ],
+  "kick": [
+   1.0,
+   0.0
+  ],
+  "top": [
+   1.0,
+   0.0
+  ],
+  "btm": [
+   -0.5,
+   0.0
+  ],
+  "oh": [
+   0.8,
+   0.0
+  ],
+  "sn": [
+   0.3,
+   0.0
+  ]
+ },
+ "budget_s": 200,
+ "zones": [
+  {
+   "key": 36,
+   "name": "Kick",
+   "file": "Samples/kick_24/kick/{mic}/k_vl{vl}_rr{rr}.flac",
+   "max_s": 1.5,
+   "choke": 0,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    5,
+    9,
+    14
+   ]
+  },
+  {
+   "key": 37,
+   "name": "Side Stick",
+   "file": "Samples/snare_14/sidestick/{mic}/sn_ss_vl{vl}_rr{rr}.flac",
+   "max_s": 1.0,
+   "choke": 0,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "key": 38,
+   "name": "Snare",
+   "file": "Samples/snare_14/center/{mic}/sn_center_vl{vl}_rr{rr}.flac",
+   "max_s": 1.5,
+   "choke": 0,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    3,
+    7,
+    10
+   ]
+  },
+  {
+   "key": 39,
+   "name": "Rimshot",
+   "file": "Samples/snare_14/rimshot/{mic}/sn_rims_vl{vl}_rr{rr}.flac",
+   "max_s": 1.5,
+   "choke": 0,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    2,
+    4,
+    6
+   ]
+  },
+  {
+   "key": 40,
+   "name": "Snare Edge",
+   "file": "Samples/snare_14/edge/{mic}/sn_edge_vl{vl}_rr{rr}.flac",
+   "max_s": 1.5,
+   "choke": 0,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    2,
+    5,
+    7
+   ]
+  },
+  {
+   "key": 41,
+   "name": "Low Tom",
+   "file": "Samples/tom_18/center/{mic}/t18_vl{vl}_rr{rr}.flac",
+   "max_s": 2.0,
+   "choke": 0,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    3,
+    5,
+    8
+   ]
+  },
+  {
+   "key": 42,
+   "name": "Closed Hat",
+   "file": "Samples/hihat_14/cl/{mic}/ht_cl_vl{vl}_rr{rr}.flac",
+   "max_s": 0.8,
+   "choke": 1,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    2,
+    4,
+    6
+   ]
+  },
+  {
+   "key": 43,
+   "name": "Stack",
+   "file": "Samples/stack_3_layer/mid/{mic}/st_mid_vl{vl}_rr{rr}.flac",
+   "max_s": 1.5,
+   "choke": 0,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    2,
+    4,
+    6
+   ]
+  },
+  {
+   "key": 44,
+   "name": "Pedal Hat",
+   "file": "Samples/hihat_14/chik/{mic}/ht_chik_vl{vl}_rr{rr}.flac",
+   "max_s": 0.8,
+   "choke": 1,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "key": 45,
+   "name": "Mid Tom",
+   "file": "Samples/tom_15/center/{mic}/t15_vl{vl}_rr{rr}.flac",
+   "max_s": 2.0,
+   "choke": 0,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    2,
+    5,
+    7
+   ]
+  },
+  {
+   "key": 46,
+   "name": "Open Hat",
+   "file": "Samples/hihat_14/open/{mic}/ht_open_vl{vl}_rr{rr}.flac",
+   "max_s": 2.0,
+   "choke": 1,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    2,
+    4,
+    6
+   ]
+  },
+  {
+   "key": 47,
+   "name": "Sizzle Crash",
+   "file": "Samples/crash_sizzle_17/cr/{mic}/crs_vl{vl}_rr{rr}.flac",
+   "max_s": 3.5,
+   "choke": 0,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    2,
+    4,
+    6
+   ]
+  },
+  {
+   "key": 48,
+   "name": "High Tom",
+   "file": "Samples/tom_14/center/{mic}/t14_vl{vl}_rr{rr}.flac",
+   "max_s": 2.0,
+   "choke": 0,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    2,
+    4,
+    6
+   ]
+  },
+  {
+   "key": 49,
+   "name": "Crash",
+   "file": "Samples/crash_17/cr/{mic}/cr_vl{vl}_rr{rr}.flac",
+   "max_s": 4.0,
+   "choke": 0,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "key": 50,
+   "name": "China",
+   "file": "Samples/china_18/cn/{mic}/cn_vl{vl}_rr{rr}.flac",
+   "max_s": 3.0,
+   "choke": 0,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "key": 51,
+   "name": "Ride",
+   "file": "Samples/ride_22/rd/{mic}/rd_vl{vl}_rr{rr}.flac",
+   "max_s": 4.0,
+   "choke": 0,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    3,
+    7,
+    10
+   ]
+  }
+ ]
+}

@@ -1,5 +1,88 @@
 {
  "sets": {
+  "big-rusty": {
+   "name": "Big Rusty",
+   "kind": "kit",
+   "recipe": "recipes/kits/big-rusty.json",
+   "source": {
+    "title": "Big Rusty Drums",
+    "author": "Karoryfer Samples",
+    "licence": "CC0-1.0",
+    "repo": "https://github.com/sfzinstruments/karoryfer.big-rusty-drums",
+    "commit": "f07ce00df34a46b6b08375be56fe116cf15782bc"
+   },
+   "files": {
+    "sets/kits/big-rusty.flac": "c3056cf0e5481604f566829065613e370f10d72535db4bcc86e8c1ec67f3f2db",
+    "sets/kits/big-rusty.txt": "3d15e8969f950d5c0604388b449acb6d01ee17605c81d99c886ae66b1c26c34c"
+   }
+  },
+  "deep-boom": {
+   "name": "Deep Boom",
+   "kind": "kit",
+   "recipe": "recipes/kits/deep-boom.json",
+   "source": {
+    "title": "NULL Drum Machine, kit Deep Boom",
+    "author": "Christos Koulaxizis (NULL JSFX)",
+    "licence": "MIT",
+    "repo": "https://github.com/koulaxizis/null-jsfx",
+    "commit": "2d69efb132ba996d9ada5d8735e863037da9fed4",
+    "plugin": "DATA/Effects/null_jsfx/drum_machine.jsfx"
+   },
+   "files": {
+    "sets/kits/deep-boom.flac": "b455c0f4ce8caef9931c9ae22d30c2da91474e4b5df8cb56a56215d3c8048b2e",
+    "sets/kits/deep-boom.txt": "722b09e65fd5bb36c72d31b2ddb703dc2739daae5d627e7f12141c6a21ee212d"
+   }
+  },
+  "lofi-dust": {
+   "name": "Lo-Fi Dust",
+   "kind": "kit",
+   "recipe": "recipes/kits/lofi-dust.json",
+   "source": {
+    "title": "NULL Drum Machine, kit Lo-Fi Dust",
+    "author": "Christos Koulaxizis (NULL JSFX)",
+    "licence": "MIT",
+    "repo": "https://github.com/koulaxizis/null-jsfx",
+    "commit": "2d69efb132ba996d9ada5d8735e863037da9fed4",
+    "plugin": "DATA/Effects/null_jsfx/drum_machine.jsfx"
+   },
+   "files": {
+    "sets/kits/lofi-dust.flac": "7cf4b58f1c3d2a4cda75a03242ab9aa49beb88a0fa8b73b65696df0174896a25",
+    "sets/kits/lofi-dust.txt": "45f6019f902a78126c5c8ae7bca57f3fe1fb0384e956801c04db4e450a88992c"
+   }
+  },
+  "punch-box": {
+   "name": "Punch Box",
+   "kind": "kit",
+   "recipe": "recipes/kits/punch-box.json",
+   "source": {
+    "title": "NULL Drum Machine, kit Punch Box",
+    "author": "Christos Koulaxizis (NULL JSFX)",
+    "licence": "MIT",
+    "repo": "https://github.com/koulaxizis/null-jsfx",
+    "commit": "2d69efb132ba996d9ada5d8735e863037da9fed4",
+    "plugin": "DATA/Effects/null_jsfx/drum_machine.jsfx"
+   },
+   "files": {
+    "sets/kits/punch-box.flac": "b74cd601aa9717b9cd2456233273fa72670271c9ff34e8b6c2bb17e455ddeae7",
+    "sets/kits/punch-box.txt": "ef1ef7cad5c5b4419b31d85d51a23ae57200c7860bf492287f44e82d426fb0c8"
+   }
+  },
+  "swirly": {
+   "name": "Swirly",
+   "kind": "kit",
+   "recipe": "recipes/kits/swirly.json",
+   "source": {
+    "title": "Swirly Drums",
+    "author": "Karoryfer Samples",
+    "licence": "CC0-1.0",
+    "repo": "https://github.com/sfzinstruments/karoryfer.swirly-drums",
+    "commit": "c40dafe0011cb2e54c0c220ff0fa308a11fc60f5"
+   },
+   "files": {
+    "sets/kits/swirly.flac": "0a3b7f8bffa2d83d1a987e454b2669b035a42459ef862c3c3790356747b68b3f",
+    "sets/kits/swirly.txt": "3e3390f5bb42916c13ac3c4d125f4a7e8165a1719a131f630833ac65485b1cf2"
+   }
+  },
   "unruly-sticks": {
    "name": "Unruly Sticks",
    "kind": "kit",
@@ -14,6 +97,39 @@
    "files": {
     "sets/kits/unruly-sticks.flac": "1605d5ebf3b3ef6cd204f5f24667d154c44e16da1d37c840932e1f98fa758952",
     "sets/kits/unruly-sticks.txt": "937ceba15c720d638fef2703aca46dc00f04116c675f5c1b33ac202cc7f33ca5"
+   }
+  },
+  "vintage-box": {
+   "name": "Vintage Box",
+   "kind": "kit",
+   "recipe": "recipes/kits/vintage-box.json",
+   "source": {
+    "title": "NULL Drum Machine, kit Vintage",
+    "author": "Christos Koulaxizis (NULL JSFX)",
+    "licence": "MIT",
+    "repo": "https://github.com/koulaxizis/null-jsfx",
+    "commit": "2d69efb132ba996d9ada5d8735e863037da9fed4",
+    "plugin": "DATA/Effects/null_jsfx/drum_machine.jsfx"
+   },
+   "files": {
+    "sets/kits/vintage-box.flac": "8d95efb4c9c19dfbaf717886d26911c397c6df9b109f959e9c23024ae6097d59",
+    "sets/kits/vintage-box.txt": "b6c6027c5f66fb017a3ea939101db16303f112bb23dbffafcf249ea3a9a236e7"
+   }
+  },
+  "virtuosity-jazz": {
+   "name": "Virtuosity Jazz",
+   "kind": "kit",
+   "recipe": "recipes/kits/virtuosity-jazz.json",
+   "source": {
+    "title": "Virtuosity Drums",
+    "author": "Versilian Studios",
+    "licence": "CC0-1.0",
+    "repo": "https://github.com/sfzinstruments/virtuosity_drums",
+    "commit": "9f04cf9a734527edfbb0a4eee1f674e45bbf71bc"
+   },
+   "files": {
+    "sets/kits/virtuosity-jazz.flac": "733a846f461cb8f46f384474d82875281b1794ea1ea5c84e46644b17defaae5d",
+    "sets/kits/virtuosity-jazz.txt": "832dac40f4909dfd882f603b903e298f32a5dabb6cf534163fc5f150ccc7128f"
    }
   }
  }

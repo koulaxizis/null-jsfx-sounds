@@ -1,0 +1,296 @@
+{
+ "id": "vintage-box",
+ "name": "Vintage Box",
+ "kind": "kit",
+ "source": {
+  "title": "NULL Drum Machine, kit Vintage",
+  "author": "Christos Koulaxizis (NULL JSFX)",
+  "licence": "MIT",
+  "repo": "https://github.com/koulaxizis/null-jsfx",
+  "commit": "2d69efb132ba996d9ada5d8735e863037da9fed4",
+  "plugin": "DATA/Effects/null_jsfx/drum_machine.jsfx"
+ },
+ "sliders": {
+  "1": 0,
+  "62": 3
+ },
+ "budget_s": 200,
+ "zones": [
+  {
+   "key": 36,
+   "name": "Kick",
+   "render": {
+    "note": 36,
+    "sliders": {}
+   },
+   "vl": [
+    127
+   ],
+   "rr": [
+    1
+   ],
+   "max_s": 1.5,
+   "choke": 0
+  },
+  {
+   "key": 37,
+   "name": "Rim",
+   "render": {
+    "note": 37,
+    "sliders": {}
+   },
+   "vl": [
+    127
+   ],
+   "rr": [
+    1
+   ],
+   "max_s": 0.5,
+   "choke": 0
+  },
+  {
+   "key": 38,
+   "name": "Snare",
+   "render": {
+    "note": 38,
+    "sliders": {}
+   },
+   "vl": [
+    127
+   ],
+   "rr": [
+    1
+   ],
+   "max_s": 1.0,
+   "choke": 0
+  },
+  {
+   "key": 39,
+   "name": "Clap",
+   "render": {
+    "note": 39,
+    "sliders": {}
+   },
+   "vl": [
+    127
+   ],
+   "rr": [
+    1
+   ],
+   "max_s": 1.0,
+   "choke": 0
+  },
+  {
+   "key": 40,
+   "name": "Snare 2",
+   "render": {
+    "note": 38,
+    "sliders": {
+     "13": 3,
+     "15": 80
+    }
+   },
+   "vl": [
+    127
+   ],
+   "rr": [
+    1
+   ],
+   "max_s": 1.0,
+   "choke": 0
+  },
+  {
+   "key": 41,
+   "name": "Low Tom",
+   "render": {
+    "note": 41,
+    "sliders": {
+     "38": -3
+    }
+   },
+   "vl": [
+    127
+   ],
+   "rr": [
+    1
+   ],
+   "max_s": 1.5,
+   "choke": 0
+  },
+  {
+   "key": 42,
+   "name": "Closed Hat",
+   "render": {
+    "note": 42,
+    "sliders": {}
+   },
+   "vl": [
+    127
+   ],
+   "rr": [
+    1
+   ],
+   "max_s": 0.6,
+   "choke": 1
+  },
+  {
+   "key": 43,
+   "name": "Cowbell",
+   "render": {
+    "note": 56,
+    "sliders": {}
+   },
+   "vl": [
+    127
+   ],
+   "rr": [
+    1
+   ],
+   "max_s": 0.8,
+   "choke": 0
+  },
+  {
+   "key": 44,
+   "name": "Pedal Hat",
+   "render": {
+    "note": 42,
+    "sliders": {
+     "29": 15
+    }
+   },
+   "vl": [
+    127
+   ],
+   "rr": [
+    1
+   ],
+   "max_s": 0.4,
+   "choke": 1
+  },
+  {
+   "key": 45,
+   "name": "Mid Tom",
+   "render": {
+    "note": 45,
+    "sliders": {
+     "38": 4
+    }
+   },
+   "vl": [
+    127
+   ],
+   "rr": [
+    1
+   ],
+   "max_s": 1.5,
+   "choke": 0
+  },
+  {
+   "key": 46,
+   "name": "Open Hat",
+   "render": {
+    "note": 46,
+    "sliders": {}
+   },
+   "vl": [
+    127
+   ],
+   "rr": [
+    1
+   ],
+   "max_s": 1.5,
+   "choke": 1
+  },
+  {
+   "key": 47,
+   "name": "Rim High",
+   "render": {
+    "note": 37,
+    "sliders": {
+     "23": 7
+    }
+   },
+   "vl": [
+    127
+   ],
+   "rr": [
+    1
+   ],
+   "max_s": 0.5,
+   "choke": 0
+  },
+  {
+   "key": 48,
+   "name": "High Tom",
+   "render": {
+    "note": 48,
+    "sliders": {}
+   },
+   "vl": [
+    127
+   ],
+   "rr": [
+    1
+   ],
+   "max_s": 1.2,
+   "choke": 0
+  },
+  {
+   "key": 49,
+   "name": "Crash",
+   "render": {
+    "note": 49,
+    "sliders": {
+     "54": 85
+    }
+   },
+   "vl": [
+    127
+   ],
+   "rr": [
+    1
+   ],
+   "max_s": 3.0,
+   "choke": 0
+  },
+  {
+   "key": 50,
+   "name": "Snap",
+   "render": {
+    "note": 39,
+    "sliders": {
+     "19": 15,
+     "18": 5
+    }
+   },
+   "vl": [
+    127
+   ],
+   "rr": [
+    1
+   ],
+   "max_s": 0.6,
+   "choke": 0
+  },
+  {
+   "key": 51,
+   "name": "Ride",
+   "render": {
+    "note": 51,
+    "sliders": {
+     "53": 6,
+     "54": 60,
+     "55": 85
+    }
+   },
+   "vl": [
+    127
+   ],
+   "rr": [
+    1
+   ],
+   "max_s": 3.0,
+   "choke": 0
+  }
+ ]
+}

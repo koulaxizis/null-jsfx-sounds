@@ -17,7 +17,7 @@ and updates sources.json (the licence ledger) with the set's checksums. Nothing 
 or written. Run it again after changing a recipe; the output only depends on the recipe and
 the pinned source commit.
 """
-import argparse, fnmatch, hashlib, json, os, subprocess, sys
+import argparse, fnmatch, hashlib, json, os, re, subprocess, sys
 import numpy as np
 
 SR = 44100
@@ -66,10 +66,38 @@ class Source:
         return np.frombuffer(raw, dtype="<f8").reshape(-1, ch).copy()
 
 
+class RenderSource:
+    """One of our own MIT instruments in koulaxizis/null-jsfx, pinned to a commit, played one
+    note at a time with ysfx (tools/render_oneshot.cpp)."""
+
+    def __init__(self, spec, cache, ysfx):
+        self.commit, self.plugin = spec["commit"], spec["plugin"]
+        self.dir = os.path.join(cache, "null-jsfx-render", self.commit[:12])
+        os.makedirs(self.dir, exist_ok=True)
+        self.path = os.path.join(self.dir, os.path.basename(self.plugin))
+        if not os.path.exists(self.path):
+            repo = spec.get("local", os.path.join(ROOT, "..", "null-jsfx"))
+            data = run(["git", "-C", repo, "show", f"{self.commit}:{self.plugin}"]).stdout
+            open(self.path, "wb").write(data)
+        self.exe = os.path.join(cache, "render_oneshot")
+        src = os.path.join(ROOT, "tools", "render_oneshot.cpp")
+        if not os.path.exists(self.exe) or os.path.getmtime(src) > os.path.getmtime(self.exe):
+            run(["g++", "-O2", "-std=c++17", "-I", os.path.join(ysfx, "include"), src,
+                 os.path.join(ysfx, "build", "libysfx.a"), "-lpthread", "-ldl", "-o", self.exe])
+
+    def render(self, note, vel, seconds, sliders):
+        args = [self.exe, self.path, str(note), str(vel), str(seconds)]
+        args += [f"{k}={v}" for k, v in sorted(sliders.items(), key=lambda kv: int(kv[0]))]
+        return np.frombuffer(run(args).stdout, dtype="<f8").reshape(-1, 2).copy()
+
+
 def mic_of(path, pattern):
-    """The path component that the pattern's {mic} stood for (the microphone folder)."""
-    pp, ps = pattern.split("/"), path.split("/")
-    return ps[pp.index("{mic}")] if "{mic}" in pp else None
+    """What the pattern's {mic} stood for in path (a microphone folder or a name suffix)."""
+    if "{mic}" not in pattern:
+        return None
+    rx = re.escape(pattern).replace(re.escape("{mic}"), "([^/]+?)").replace(r"\*", "[^/]*")
+    m = re.fullmatch(rx, path)
+    return m.group(1) if m else None
 
 
 def mix_hit(src, recipe, pattern, mics):
@@ -124,19 +152,35 @@ def vel_ranges(n):
     return [(127 * i // n + 1, 127 * (i + 1) // n) for i in range(n)]
 
 
-def build(recipe_path, cache):
+def build(recipe_path, cache, ysfx):
     recipe = json.load(open(recipe_path))
     lic = recipe["source"]["licence"]
     if lic not in ALLOWED:
         raise SystemExit(f"licence {lic} is not allowed")
-    src = Source(recipe["source"], cache)
+    src = (RenderSource(recipe["source"], cache, ysfx) if "plugin" in recipe["source"]
+           else Source(recipe["source"], cache))
     mics = recipe.get("mics", {})
     zones, audio = [], []
     for pad in recipe["zones"]:
         vls, rrs = pad.get("vl", [None]), pad.get("rr", [None])
         for li, (vlo, vhi) in enumerate(vel_ranges(len(vls))):
             for ri, rr in enumerate(rrs):
-                pat = pad["file"].replace("{vl}", str(vls[li])).replace("{rr}", str(rr))
+                if "render" in pad:
+                    rd = pad["render"]
+                    x = src.render(rd.get("note", pad["key"]), vls[li] or 127, pad.get("max_s", 3.0) + 1.0,
+                                   {**recipe.get("sliders", {}), **rd.get("sliders", {})})
+                    x = trim(x * 10 ** (pad.get("gain_db", 0.0) / 20), pad.get("max_s", 3.0))
+                    zones.append({"name": pad["name"], "key_lo": pad["key"], "key_hi": pad["key"],
+                                  "root": pad["key"], "vel_lo": vlo, "vel_hi": vhi, "rr": ri + 1,
+                                  "len": len(x), "choke": pad.get("choke", 0),
+                                  "file": f"note {rd.get('note', pad['key'])} {rd.get('sliders', {})}"})
+                    audio.append(x)
+                    continue
+                vl = vls[li]
+                if pad.get("rr_from_vl"):
+                    # no round robins in the source: the next softer velocity layer stands in
+                    vl, rr = vl - rr, None
+                pat = pad["file"].replace("{vl}", str(vl)).replace("{rr}", str(rr))
                 x = mix_hit(src, recipe, pat, mics) * 10 ** (pad.get("gain_db", 0.0) / 20)
                 x = trim(x, pad.get("max_s", recipe.get("max_s", 3.0)))
                 zones.append({"name": pad["name"], "key_lo": pad.get("key_lo", pad["key"]),
@@ -192,6 +236,8 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("recipes", nargs="+")
     ap.add_argument("--src", default=os.path.expanduser("~/.cache/null-jsfx-sounds"))
+    ap.add_argument("--ysfx", default=os.path.join(ROOT, "..", "null-jsfx", "tests", ".build", "ysfx"),
+                    help="a built ysfx (null-jsfx tests/run.sh --build-only), for rendered sets")
     a = ap.parse_args()
     for r in a.recipes:
-        build(r, a.src)
+        build(r, a.src, a.ysfx)

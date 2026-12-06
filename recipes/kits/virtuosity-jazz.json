@@ -1,0 +1,298 @@
+{
+ "id": "virtuosity-jazz",
+ "name": "Virtuosity Jazz",
+ "kind": "kit",
+ "source": {
+  "title": "Virtuosity Drums",
+  "author": "Versilian Studios",
+  "licence": "CC0-1.0",
+  "repo": "https://github.com/sfzinstruments/virtuosity_drums",
+  "commit": "9f04cf9a734527edfbb0a4eee1f674e45bbf71bc"
+ },
+ "mics": {
+  "kickmic": [
+   0.8,
+   0.0
+  ],
+  "snaremic": [
+   0.8,
+   0.0
+  ],
+  "oh": [
+   1.0,
+   0.0
+  ],
+  "room": [
+   0.5,
+   0.0
+  ],
+  "mid": null,
+  "lofi": null
+ },
+ "budget_s": 200,
+ "zones": [
+  {
+   "key": 36,
+   "name": "Kick",
+   "file": "Samples/{mic}/kick/{mic}_kick_snon_vl{vl}_rr{rr}.flac",
+   "max_s": 1.5,
+   "choke": 0,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "key": 37,
+   "name": "Cross Stick",
+   "file": "Samples/{mic}/snare/{mic}_snare_crossstick_vl{vl}.flac",
+   "max_s": 1.0,
+   "choke": 0,
+   "rr": [
+    0,
+    1
+   ],
+   "vl": [
+    5,
+    11,
+    16
+   ],
+   "rr_from_vl": true
+  },
+  {
+   "key": 38,
+   "name": "Snare",
+   "file": "Samples/{mic}/snare/{mic}_snare_center_vl{vl}.flac",
+   "max_s": 1.5,
+   "choke": 0,
+   "rr": [
+    0,
+    1
+   ],
+   "vl": [
+    12,
+    24,
+    36
+   ],
+   "rr_from_vl": true
+  },
+  {
+   "key": 39,
+   "name": "Rimshot",
+   "file": "Samples/{mic}/snare/{mic}_snare_rimshot_vl{vl}.flac",
+   "max_s": 1.5,
+   "choke": 0,
+   "rr": [
+    0,
+    1
+   ],
+   "vl": [
+    4,
+    8,
+    12
+   ],
+   "rr_from_vl": true
+  },
+  {
+   "key": 40,
+   "name": "Snare Off",
+   "file": "Samples/{mic}/snareoff/{mic}_snareoff_center_vl{vl}.flac",
+   "max_s": 1.5,
+   "choke": 0,
+   "rr": [
+    0,
+    1
+   ],
+   "vl": [
+    4,
+    8,
+    12
+   ],
+   "rr_from_vl": true
+  },
+  {
+   "key": 41,
+   "name": "Floor Tom",
+   "file": "Samples/{mic}/ltom/{mic}_ltom_center_vl{vl}.flac",
+   "max_s": 2.0,
+   "choke": 0,
+   "rr": [
+    0,
+    1
+   ],
+   "vl": [
+    5,
+    11,
+    16
+   ],
+   "rr_from_vl": true
+  },
+  {
+   "key": 42,
+   "name": "Closed Hat",
+   "file": "Samples/{mic}/hh/{mic}_hh_closed_vl{vl}_rr{rr}.flac",
+   "max_s": 0.8,
+   "choke": 1,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "key": 43,
+   "name": "Ride Bell",
+   "file": "Samples/{mic}/ride/{mic}_ride_bell_vl{vl}_rr{rr}.flac",
+   "max_s": 3.5,
+   "choke": 0,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "key": 44,
+   "name": "Pedal Hat",
+   "file": "Samples/{mic}/hh/{mic}_hh_pedal_vl{vl}_rr{rr}.flac",
+   "max_s": 0.8,
+   "choke": 1,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "key": 45,
+   "name": "Rack Tom",
+   "file": "Samples/{mic}/htom/{mic}_htom_center_vl{vl}.flac",
+   "max_s": 2.0,
+   "choke": 0,
+   "rr": [
+    0,
+    1
+   ],
+   "vl": [
+    5,
+    11,
+    16
+   ],
+   "rr_from_vl": true
+  },
+  {
+   "key": 46,
+   "name": "Open Hat",
+   "file": "Samples/{mic}/hh/{mic}_hh_open_vl{vl}_rr{rr}.flac",
+   "max_s": 2.0,
+   "choke": 1,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "key": 47,
+   "name": "Half Hat",
+   "file": "Samples/{mic}/hh/{mic}_hh_half_vl{vl}_rr{rr}.flac",
+   "max_s": 1.2,
+   "choke": 1,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "key": 48,
+   "name": "Rack Tom Edge",
+   "file": "Samples/{mic}/htom/{mic}_htom_offcenter_vl{vl}.flac",
+   "max_s": 2.0,
+   "choke": 0,
+   "rr": [
+    0,
+    1
+   ],
+   "vl": [
+    5,
+    11,
+    16
+   ],
+   "rr_from_vl": true
+  },
+  {
+   "key": 49,
+   "name": "Crash",
+   "file": "Samples/{mic}/crash/{mic}_crash_crash_vl{vl}_rr{rr}.flac",
+   "max_s": 4.0,
+   "choke": 0,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "key": 50,
+   "name": "Flat Ride",
+   "file": "Samples/{mic}/flatride/{mic}_flatride_ride_vl{vl}_rr{rr}.flac",
+   "max_s": 4.0,
+   "choke": 0,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "key": 51,
+   "name": "Ride",
+   "file": "Samples/{mic}/ride/{mic}_ride_ride_vl{vl}_rr{rr}.flac",
+   "max_s": 4.0,
+   "choke": 0,
+   "rr": [
+    1,
+    2
+   ],
+   "vl": [
+    1,
+    2,
+    3
+   ]
+  }
+ ]
+}
