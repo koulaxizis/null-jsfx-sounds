@@ -1,0 +1,315 @@
+{
+ "id": "unruly-sticks",
+ "name": "Unruly Sticks",
+ "kind": "kit",
+ "source": {
+  "title": "Unruly Drums",
+  "author": "Karoryfer Samples",
+  "licence": "CC0-1.0",
+  "repo": "https://github.com/sfzinstruments/karoryfer.unruly-drums",
+  "commit": "9bf75c2a1392f190cd1c264645653629f0b3a097"
+ },
+ "mics": {
+  "in": [
+   1.0,
+   0.0
+  ],
+  "out": [
+   1.0,
+   0.0
+  ],
+  "top": [
+   1.0,
+   0.0
+  ],
+  "cl": [
+   1.0,
+   0.0
+  ],
+  "btm": [
+   -0.5,
+   0.0
+  ],
+  "ohl": "left",
+  "ohr": "right",
+  "oh": [
+   0.8,
+   0.0
+  ]
+ },
+ "budget_s": 200,
+ "zones": [
+  {
+   "key": 36,
+   "name": "Kick",
+   "file": "Samples/k20/{mic}/rr{rr}/kick_clean_vl{vl}_rr{rr}.flac",
+   "vl": [
+    2,
+    5,
+    8
+   ],
+   "rr": [
+    1,
+    2
+   ],
+   "max_s": 1.5,
+   "gain_db": 0,
+   "choke": 0
+  },
+  {
+   "key": 37,
+   "name": "Side Stick",
+   "file": "Samples/s14/{mic}/rr{rr}/s14_sstick_vl{vl}_rr{rr}.flac",
+   "vl": [
+    2,
+    4,
+    6
+   ],
+   "rr": [
+    1,
+    2
+   ],
+   "max_s": 1.0,
+   "gain_db": 0,
+   "choke": 0
+  },
+  {
+   "key": 38,
+   "name": "Snare",
+   "file": "Samples/s14/{mic}/rr{rr}/s14_center_vl{vl}_rr{rr}.flac",
+   "vl": [
+    2,
+    5,
+    8
+   ],
+   "rr": [
+    1,
+    2
+   ],
+   "max_s": 1.5,
+   "gain_db": 0,
+   "choke": 0
+  },
+  {
+   "key": 39,
+   "name": "Rimshot",
+   "file": "Samples/s14/{mic}/rr{rr}/s14_rimshot_vl{vl}_rr{rr}.flac",
+   "vl": [
+    2,
+    4,
+    6
+   ],
+   "rr": [
+    1,
+    2
+   ],
+   "max_s": 1.5,
+   "gain_db": 0,
+   "choke": 0
+  },
+  {
+   "key": 40,
+   "name": "Snare Edge",
+   "file": "Samples/s14/{mic}/rr{rr}/s14_edge_vl{vl}_rr{rr}.flac",
+   "vl": [
+    2,
+    5,
+    7
+   ],
+   "rr": [
+    1,
+    2
+   ],
+   "max_s": 1.5,
+   "gain_db": 0,
+   "choke": 0
+  },
+  {
+   "key": 41,
+   "name": "Low Tom",
+   "file": "Samples/s22/{mic}/rr{rr}/s22_tom_clean_vl{vl}_rr{rr}.flac",
+   "vl": [
+    2,
+    5,
+    7
+   ],
+   "rr": [
+    1,
+    2
+   ],
+   "max_s": 2.0,
+   "gain_db": 0,
+   "choke": 0
+  },
+  {
+   "key": 42,
+   "name": "Closed Hat",
+   "file": "Samples/h14/{mic}/rr{rr}/hh_closed_tip_vl{vl}_rr{rr}.flac",
+   "vl": [
+    2,
+    5,
+    7
+   ],
+   "rr": [
+    1,
+    2
+   ],
+   "max_s": 0.8,
+   "gain_db": 0,
+   "choke": 1
+  },
+  {
+   "key": 43,
+   "name": "Ride Bell",
+   "file": "Samples/r20/{mic}/rr{rr}/ride_bell_vl{vl}_rr{rr}.flac",
+   "vl": [
+    2,
+    4,
+    6
+   ],
+   "rr": [
+    1,
+    2
+   ],
+   "max_s": 3.5,
+   "gain_db": 0,
+   "choke": 0
+  },
+  {
+   "key": 44,
+   "name": "Pedal Hat",
+   "file": "Samples/h14/{mic}/rr{rr}/hh_footchik_vl{vl}_rr{rr}.flac",
+   "vl": [
+    2,
+    4,
+    6
+   ],
+   "rr": [
+    1,
+    2
+   ],
+   "max_s": 0.8,
+   "gain_db": 0,
+   "choke": 1
+  },
+  {
+   "key": 45,
+   "name": "Mid Tom",
+   "file": "Samples/s14/{mic}/rr{rr}/s14_tom_clean_vl{vl}_rr{rr}.flac",
+   "vl": [
+    2,
+    4,
+    6
+   ],
+   "rr": [
+    1,
+    2
+   ],
+   "max_s": 2.0,
+   "gain_db": 0,
+   "choke": 0
+  },
+  {
+   "key": 46,
+   "name": "Open Hat",
+   "file": "Samples/h14/{mic}/rr{rr}/hh_open_tip_vl{vl}_rr{rr}.flac",
+   "vl": [
+    2,
+    5,
+    7
+   ],
+   "rr": [
+    1,
+    2
+   ],
+   "max_s": 2.0,
+   "gain_db": 0,
+   "choke": 1
+  },
+  {
+   "key": 47,
+   "name": "Half Hat",
+   "file": "Samples/h14/{mic}/rr{rr}/hh_half_tip_vl{vl}_rr{rr}.flac",
+   "vl": [
+    2,
+    4,
+    6
+   ],
+   "rr": [
+    1,
+    2
+   ],
+   "max_s": 1.2,
+   "gain_db": 0,
+   "choke": 1
+  },
+  {
+   "key": 48,
+   "name": "High Tom",
+   "file": "Samples/s13/{mic}/rr{rr}/s13_tom_clean_vl{vl}_rr{rr}.flac",
+   "vl": [
+    2,
+    5,
+    7
+   ],
+   "rr": [
+    1,
+    2
+   ],
+   "max_s": 2.0,
+   "gain_db": 0,
+   "choke": 0
+  },
+  {
+   "key": 49,
+   "name": "Crash",
+   "file": "Samples/c16/{mic}/rr{rr}/cr_edge_vl{vl}_rr{rr}.flac",
+   "vl": [
+    1,
+    3,
+    5
+   ],
+   "rr": [
+    1,
+    2
+   ],
+   "max_s": 4.0,
+   "gain_db": 0,
+   "choke": 0
+  },
+  {
+   "key": 50,
+   "name": "Woodblock",
+   "file": "Samples/wb/{mic}/rr{rr}/woodblock_hi_vl{vl}_rr{rr}.flac",
+   "vl": [
+    2,
+    4,
+    6
+   ],
+   "rr": [
+    1,
+    2
+   ],
+   "max_s": 0.6,
+   "gain_db": 0,
+   "choke": 0
+  },
+  {
+   "key": 51,
+   "name": "Ride",
+   "file": "Samples/r20/{mic}/rr{rr}/ride_bow_vl{vl}_rr{rr}.flac",
+   "vl": [
+    2,
+    5,
+    8
+   ],
+   "rr": [
+    1,
+    2
+   ],
+   "max_s": 4.0,
+   "gain_db": 0,
+   "choke": 0
+  }
+ ]
+}

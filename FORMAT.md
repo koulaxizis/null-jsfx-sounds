@@ -1,0 +1,40 @@
+# Sample set format, version 1
+
+Every set is two files with the same name in `sets/kits/` (Drum Kit) or `sets/keys/` (Sample Keys):
+
+- `<id>.flac`: all zones one after another, stereo, 24-bit, 44.1 kHz.
+- `<id>.txt`: the zone map, numbers only, separated by spaces and new lines, so that a JSFX reads it
+  with `file_var()` (text mode), the native plugins and the web runtime with a plain number parser.
+
+`<id>.txt`:
+
+| Position | Value |
+|---|---|
+| 1 | format version (1) |
+| 2 | sample rate of the `.flac` (44100) |
+| 3 | channels (2) |
+| 4 | frames in the `.flac` |
+| 5 | number of zones Z |
+| then Z rows of 11 numbers | `key_lo key_hi root vel_lo vel_hi rr start len loop_start loop_len choke` |
+
+- `key_lo..key_hi`: the MIDI keys of the zone; `root`: the key at which it plays at its own pitch.
+- `vel_lo..vel_hi`: the velocities (1..127) of the zone.
+- `rr`: round robin number, 1..n. Zones with the same keys and velocities and another `rr` take turns.
+- `start`, `len`: the zone's frames in the `.flac` (from 0).
+- `loop_start`, `loop_len`: a sustain loop inside the zone, relative to `start`; `0 0` is none.
+- `choke`: 0 none, else a group: a new note of a group stops the notes of the other keys of that
+  group (open and closed hi-hat).
+
+`<id>.json` repeats the zones with names and the source file of each, for people and the site.
+
+## Drum Kit roles
+
+Every kit fills the same 16 keys, so a kit can be swapped under a pattern and presets keep their
+meaning: 36 Kick, 37 Side Stick, 38 Snare, 39 Rimshot or Clap, 40 Snare 2, 41 Low Tom,
+42 Closed Hat, 43 Perc 1, 44 Pedal Hat, 45 Mid Tom, 46 Open Hat, 47 Perc 2, 48 High Tom,
+49 Crash, 50 Perc 3, 51 Ride. Hi-hats are choke group 1.
+
+## Limits
+
+A set stays within the JSFX memory of the instruments (32M values, `options:maxmem`):
+a kit at most 200 s of stereo audio, an instrument at most 300 s.
