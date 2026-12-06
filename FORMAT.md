@@ -48,7 +48,9 @@ A keys recipe (`recipes/keys/`) names the source's files with a pattern of `{not
 Ab1), `{vl}` (the velocity layer as the source names it), `{rr}` and `{mic}`, the octave the
 source's octave 0 sits at, the layers to keep, how far apart the roots are (`min_gap`), the
 round robins (`max_rr`), the key range and the longest note (low and high). `tools/curate.py`
-checks the pitch of every note against its name and stops when the octave is wrong.
+checks the pitch of every note against its name and stops when the octave is wrong, and
+brings every zone to the median peak of its velocity layer, so a layer plays evenly over the
+keyboard.
 
 ## Limits
 

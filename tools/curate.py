@@ -287,6 +287,17 @@ def collect_keys(recipe, src, mics):
                               "vel_lo": vlo, "vel_hi": vhi, "rr": rn + 1, "len": len(x), "choke": 0,
                               "file": path})
                 audio.append(x)
+    if recipe.get("even", True):
+        # recordings rarely keep a layer's loudness from note to note: each zone is brought to
+        # the median peak of its layer, so a layer plays evenly over the keyboard and the
+        # layers keep their steps
+        layer = [(z["vel_lo"]) for z in zones]
+        peaks = [np.abs(a).max() for a in audio]
+        for lv in set(layer):
+            idx = [i for i, l in enumerate(layer) if l == lv]
+            target = float(np.median([peaks[i] for i in idx]))
+            for i in idx:
+                audio[i] = audio[i] * (target / peaks[i])
     med = float(np.median(offsets))
     # the detector can take the second harmonic of a deep piano note, or miss the weak
     # fundamental of a high one: an octave away counts as in tune, the median catches a

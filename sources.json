@@ -28,7 +28,7 @@
     "commit": "18c6afccb60cff458edbf7c394571783e074e1e9"
    },
    "files": {
-    "sets/keys/concert-grand.flac": "03a8460499044c456e5ef4a400f988ca8087a1202c58c572f0a0b8e4ec52ef95",
+    "sets/keys/concert-grand.flac": "55317417e8ccb56207c2fe346e12cbcd6a271cdad885ec9ca0eba9beff0bc45d",
     "sets/keys/concert-grand.txt": "028a7dfc4b66da5712b4631070c5ed815dfbdedc8acd3d206548b0a553b608d0"
    }
   },
@@ -61,7 +61,7 @@
     "commit": "b3b3249d37dc977a1a297bd2dc053e6d9b6b805c"
    },
    "files": {
-    "sets/keys/green-guitar.flac": "f09610c6f2c6de01507ea0660d6df2685f5e7bfc8fa379abc855b3e0194bae32",
+    "sets/keys/green-guitar.flac": "e0c02caadcd7ffe8e8a31f923c58155cd9e09217223165fecda8f6d0382c9e4d",
     "sets/keys/green-guitar.txt": "12b00814f5a31e651049c1fb8c12bbf7063ad358ebb107666c4c7359b52f8eaf"
    }
   },
@@ -94,7 +94,7 @@
     "commit": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
    },
    "files": {
-    "sets/keys/marimba.flac": "dc73b42f2617bee5b0a9465059c709b8c1ba0c8d6037309bbb5b645d6ee75694",
+    "sets/keys/marimba.flac": "1ed1270da21e83f1843f29875a0dc8c09e3fcdfcec0ba7fb21ec19f83b5d1e6e",
     "sets/keys/marimba.txt": "52f2221fb3618873eaed7de2e3c88db2ff16277694473b56579aa08dd8779fbc"
    }
   },
@@ -110,7 +110,7 @@
     "commit": "ac9e859564bda286ab5ec672d00ff1aa2fef2895"
    },
    "files": {
-    "sets/keys/pizz-bass.flac": "568a85d939ad54358b9ed7be30decd58668fe3f4b8d0e95f9145ff1896eedd7d",
+    "sets/keys/pizz-bass.flac": "998dada06bd1b58642b932138d7185e2b8ab80e55b8fc927a9127e89455f119e",
     "sets/keys/pizz-bass.txt": "9a43804894dab8d6b070120556a115e759ca40b0cd24cdccb48045273f4c2d08"
    }
   },
@@ -143,7 +143,7 @@
     "commit": "3382bf9496bba2486f5ab0de55a264d1dfc38404"
    },
    "files": {
-    "sets/keys/salamander-grand.flac": "0840aa508d853b05c5ed9e0e9f48dc231f1664d0a3c003fc35d1f5bfb41c3202",
+    "sets/keys/salamander-grand.flac": "a9b8a058739ace520b02fd590d5c8b29e05bc48db8f03fc11a7367b7565f0e4c",
     "sets/keys/salamander-grand.txt": "f113b30cc8debf4f38a3b176a9aa5019bd53e969438188c17f2d84bd3571bd95"
    }
   },
@@ -159,7 +159,7 @@
     "commit": "46305e8cb71239bfa861fbe8487dd12b8d8de40c"
    },
    "files": {
-    "sets/keys/scary-piano.flac": "7fea742d27a3e131fd7cdc7c35a45f001c1f6dfd0cb5618ed8d4fa2e8725311f",
+    "sets/keys/scary-piano.flac": "8e10304de8cd621b2ce820ce5fe78b6d061ff264f090219cb74cbd5cf322716f",
     "sets/keys/scary-piano.txt": "5f0c9e91cf314edea607f54e567e66976f35cd15a3b35e55c69e1309122bc53b"
    }
   },
@@ -207,7 +207,7 @@
     "commit": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
    },
    "files": {
-    "sets/keys/upright-piano.flac": "977493cd0c26dab72e21666a81ae2b1802beefc0eb0839e4faadca596d48108d",
+    "sets/keys/upright-piano.flac": "64ec9766a50a30845ff0587a5407b7836e659038b18dddf4dc1b348648a38352",
     "sets/keys/upright-piano.txt": "1d2ceaf283cc79cae8057fe564de88d6e888df1c4bd351ea810dd2c04ca3b63b"
    }
   },
@@ -223,7 +223,7 @@
     "commit": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
    },
    "files": {
-    "sets/keys/vibraphone.flac": "6c162bbe717c864a7ddc6a31b3cfb57265b2efb31a89e9abd291e1f018bef6f8",
+    "sets/keys/vibraphone.flac": "58ef1dcf3033f60a6dde12975e92a6befa3adacf3d6c21e01af59abd0e306cc6",
     "sets/keys/vibraphone.txt": "78955e3a0031e65e88773345af378efc52801086a23c44895a3cc15ebc8d23a1"
    }
   },
