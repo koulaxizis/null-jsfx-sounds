@@ -13,7 +13,7 @@
    },
    "files": {
     "sets/kits/big-rusty.flac": "c3056cf0e5481604f566829065613e370f10d72535db4bcc86e8c1ec67f3f2db",
-    "sets/kits/big-rusty.txt": "3d15e8969f950d5c0604388b449acb6d01ee17605c81d99c886ae66b1c26c34c"
+    "sets/kits/big-rusty.txt": "49e81413bf54426bda34040ccdd9fc0a4dd4a1a2e5bc1c950ac02cd8aaa4cf3a"
    }
   },
   "deep-boom": {
@@ -30,7 +30,7 @@
    },
    "files": {
     "sets/kits/deep-boom.flac": "b455c0f4ce8caef9931c9ae22d30c2da91474e4b5df8cb56a56215d3c8048b2e",
-    "sets/kits/deep-boom.txt": "722b09e65fd5bb36c72d31b2ddb703dc2739daae5d627e7f12141c6a21ee212d"
+    "sets/kits/deep-boom.txt": "427bd1ea273515e33ee5742a56e6f29434f93fb919bf40569b8d294cee535cb4"
    }
   },
   "lofi-dust": {
@@ -47,7 +47,7 @@
    },
    "files": {
     "sets/kits/lofi-dust.flac": "7cf4b58f1c3d2a4cda75a03242ab9aa49beb88a0fa8b73b65696df0174896a25",
-    "sets/kits/lofi-dust.txt": "45f6019f902a78126c5c8ae7bca57f3fe1fb0384e956801c04db4e450a88992c"
+    "sets/kits/lofi-dust.txt": "f6ad78957daeed11a9daa3d16221862eccb2eb080212daa10aedba95f4737c68"
    }
   },
   "punch-box": {
@@ -64,7 +64,7 @@
    },
    "files": {
     "sets/kits/punch-box.flac": "b74cd601aa9717b9cd2456233273fa72670271c9ff34e8b6c2bb17e455ddeae7",
-    "sets/kits/punch-box.txt": "ef1ef7cad5c5b4419b31d85d51a23ae57200c7860bf492287f44e82d426fb0c8"
+    "sets/kits/punch-box.txt": "b09c29bca336efd64eef9ee26d5a38378dcba4d78ecc44259a69b27cb22acd14"
    }
   },
   "swirly": {
@@ -80,7 +80,7 @@
    },
    "files": {
     "sets/kits/swirly.flac": "0a3b7f8bffa2d83d1a987e454b2669b035a42459ef862c3c3790356747b68b3f",
-    "sets/kits/swirly.txt": "3e3390f5bb42916c13ac3c4d125f4a7e8165a1719a131f630833ac65485b1cf2"
+    "sets/kits/swirly.txt": "b9141c0515f74a808ea2f610471f955bebcb7f18f7d3d0e7c04a248315ac8843"
    }
   },
   "unruly-sticks": {
@@ -96,7 +96,7 @@
    },
    "files": {
     "sets/kits/unruly-sticks.flac": "1605d5ebf3b3ef6cd204f5f24667d154c44e16da1d37c840932e1f98fa758952",
-    "sets/kits/unruly-sticks.txt": "937ceba15c720d638fef2703aca46dc00f04116c675f5c1b33ac202cc7f33ca5"
+    "sets/kits/unruly-sticks.txt": "72a16123ea0fc383bf4c249484b14d1654e5057e4e2d60cb5123a0d4a3bfcd7e"
    }
   },
   "vintage-box": {
@@ -113,7 +113,7 @@
    },
    "files": {
     "sets/kits/vintage-box.flac": "8d95efb4c9c19dfbaf717886d26911c397c6df9b109f959e9c23024ae6097d59",
-    "sets/kits/vintage-box.txt": "b6c6027c5f66fb017a3ea939101db16303f112bb23dbffafcf249ea3a9a236e7"
+    "sets/kits/vintage-box.txt": "3b83da0ad8300edd4b42655dd3a73c94b1cd6c04e79b20ae435f01df9d01548b"
    }
   },
   "virtuosity-jazz": {
@@ -129,7 +129,7 @@
    },
    "files": {
     "sets/kits/virtuosity-jazz.flac": "733a846f461cb8f46f384474d82875281b1794ea1ea5c84e46644b17defaae5d",
-    "sets/kits/virtuosity-jazz.txt": "832dac40f4909dfd882f603b903e298f32a5dabb6cf534163fc5f150ccc7128f"
+    "sets/kits/virtuosity-jazz.txt": "6be786bc662be9cf2f621ed08fb5544127cd802c524bcf07c4936de2a21041a7"
    }
   }
  }

@@ -14,6 +14,7 @@ int main(int argc, char **argv)
     const double sr = 44100;
     ysfx_config_t *cfg = ysfx_config_new();
     ysfx_guess_file_roots(cfg, argv[1]);
+    ysfx_register_builtin_audio_formats(cfg);
     ysfx_t *fx = ysfx_new(cfg);
     ysfx_config_free(cfg);
     if (!ysfx_load_file(fx, argv[1], 0) || !ysfx_compile(fx, ysfx_compile_no_gfx)) { fprintf(stderr, "cannot compile %s\n", argv[1]); return 1; }

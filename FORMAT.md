@@ -3,8 +3,9 @@
 Every set is two files with the same name in `sets/kits/` (Drum Kit) or `sets/keys/` (Sample Keys):
 
 - `<id>.flac`: all zones one after another, stereo, 24-bit, 44.1 kHz.
-- `<id>.txt`: the zone map, numbers only, separated by spaces and new lines, so that a JSFX reads it
-  with `file_var()` (text mode), the native plugins and the web runtime with a plain number parser.
+- `<id>.txt`: the zone map, numbers only, separated by commas and new lines (the separators a JSFX
+  reads with `file_var()` in text mode), so the native plugins and the web runtime read it with a
+  plain number parser.
 
 `<id>.txt`:
 
@@ -15,7 +16,7 @@ Every set is two files with the same name in `sets/kits/` (Drum Kit) or `sets/ke
 | 3 | channels (2) |
 | 4 | frames in the `.flac` |
 | 5 | number of zones Z |
-| then Z rows of 11 numbers | `key_lo key_hi root vel_lo vel_hi rr start len loop_start loop_len choke` |
+| then Z rows of 11 numbers, comma-separated | `key_lo key_hi root vel_lo vel_hi rr start len loop_start loop_len choke` |
 
 - `key_lo..key_hi`: the MIDI keys of the zone; `root`: the key at which it plays at its own pitch.
 - `vel_lo..vel_hi`: the velocities (1..127) of the zone.

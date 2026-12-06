@@ -211,8 +211,8 @@ def build(recipe_path, cache, ysfx):
     with open(base + ".txt", "w") as f:
         f.write(f"{FORMAT_VERSION}\n{SR}\n2\n{total}\n{len(zones)}\n")
         for z in zones:
-            f.write(" ".join(str(z[k]) for k in ("key_lo", "key_hi", "root", "vel_lo", "vel_hi",
-                                                  "rr", "start", "len")) + f" 0 0 {z['choke']}\n")
+            f.write(",".join(str(z[k]) for k in ("key_lo", "key_hi", "root", "vel_lo", "vel_hi",
+                                                  "rr", "start", "len")) + f",0,0,{z['choke']}\n")
     meta = {k: recipe[k] for k in ("id", "name", "kind")}
     meta["source"] = recipe["source"]
     meta["seconds"] = round(total / SR, 2)
