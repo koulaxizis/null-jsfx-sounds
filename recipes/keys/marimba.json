@@ -1,0 +1,29 @@
+{
+ "id": "marimba",
+ "name": "Marimba",
+ "kind": "keys",
+ "source": {
+  "title": "Versilian Community Sample Library",
+  "author": "Versilian Studios",
+  "licence": "CC0-1.0",
+  "repo": "https://github.com/sgossner/VCSL",
+  "commit": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+ },
+ "budget_s": 300,
+ "file": "Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_{note}_{vl}_01.wav",
+ "octave": 2,
+ "layers": [
+  "soft",
+  "med",
+  "loud"
+ ],
+ "min_gap": 1,
+ "keys": [
+  36,
+  96
+ ],
+ "max_s": [
+  2.5,
+  1.0
+ ]
+}

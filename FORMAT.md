@@ -35,6 +35,21 @@ meaning: 36 Kick, 37 Side Stick, 38 Snare, 39 Rimshot or Clap, 40 Snare 2, 41 Lo
 42 Closed Hat, 43 Perc 1, 44 Pedal Hat, 45 Mid Tom, 46 Open Hat, 47 Perc 2, 48 High Tom,
 49 Crash, 50 Perc 3, 51 Ride. Hi-hats are choke group 1.
 
+## Sample Keys
+
+An instrument maps its notes over the keyboard: each sampled note (its `root`) covers the keys
+nearest to it, a key halfway between two roots going to the higher one (pitched down), with its
+velocity layers (softest first) and round robins. The keys outside the sampled range play the
+lowest or highest root. The sets here are decaying instruments (pianos, guitar, plucked bass,
+mallets), so their zones have no loop (`0 0`); a user set may give one, and Sample Keys then
+repeats it while the key or the sustain pedal is held.
+
+A keys recipe (`recipes/keys/`) names the source's files with a pattern of `{note}` (C4, F#2,
+Ab1), `{vl}` (the velocity layer as the source names it), `{rr}` and `{mic}`, the octave the
+source's octave 0 sits at, the layers to keep, how far apart the roots are (`min_gap`), the
+round robins (`max_rr`), the key range and the longest note (low and high). `tools/curate.py`
+checks the pitch of every note against its name and stops when the octave is wrong.
+
 ## Limits
 
 A set stays within the JSFX memory of the instruments (32M values, `options:maxmem`):

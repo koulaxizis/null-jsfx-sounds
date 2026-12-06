@@ -1,0 +1,25 @@
+{
+ "id": "upright-piano",
+ "name": "Upright Piano",
+ "kind": "keys",
+ "source": {
+  "title": "Versilian Community Sample Library",
+  "author": "Versilian Studios",
+  "licence": "CC0-1.0",
+  "repo": "https://github.com/sgossner/VCSL",
+  "commit": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+ },
+ "budget_s": 300,
+ "file": "Chordophones/Zithers/Upright Piano, Yamaha/Sustains/Upright1_Sus_{note}_vl{vl}_rr{rr}.wav",
+ "octave": 2,
+ "layers": [
+  "1",
+  "2",
+  "3"
+ ],
+ "min_gap": 5,
+ "max_s": [
+  6.0,
+  2.5
+ ]
+}

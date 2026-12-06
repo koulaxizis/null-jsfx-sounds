@@ -1,0 +1,31 @@
+{
+ "id": "pizz-bass",
+ "name": "Pizz Bass",
+ "kind": "keys",
+ "source": {
+  "title": "Meatbass",
+  "author": "Karoryfer Samples",
+  "licence": "CC0-1.0",
+  "repo": "https://github.com/sfzinstruments/karoryfer.meatbass",
+  "commit": "ac9e859564bda286ab5ec672d00ff1aa2fef2895"
+ },
+ "budget_s": 300,
+ "file": "Samples/pizz/{note}_vl{vl}_rr{rr}.wav",
+ "octave": 1,
+ "layers": [
+  "1",
+  "2",
+  "3",
+  "4"
+ ],
+ "max_rr": 2,
+ "min_gap": 3,
+ "keys": [
+  21,
+  72
+ ],
+ "max_s": [
+  2.5,
+  1.5
+ ]
+}

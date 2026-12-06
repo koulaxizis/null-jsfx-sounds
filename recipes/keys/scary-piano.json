@@ -1,0 +1,25 @@
+{
+ "id": "scary-piano",
+ "name": "Scary Piano",
+ "kind": "keys",
+ "source": {
+  "title": "Scarypiano",
+  "author": "Karoryfer Samples",
+  "licence": "CC0-1.0",
+  "repo": "https://github.com/sfzinstruments/karoryfer.scarypiano",
+  "commit": "46305e8cb71239bfa861fbe8487dd12b8d8de40c"
+ },
+ "budget_s": 300,
+ "file": "Samples/horror/piano {vl}/{note}-*_Dehumanised.wav",
+ "octave": 1,
+ "layers": [
+  "soft",
+  "med",
+  "loud"
+ ],
+ "min_gap": 3,
+ "max_s": [
+  4.0,
+  1.5
+ ]
+}

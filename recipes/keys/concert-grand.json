@@ -1,0 +1,30 @@
+{
+ "id": "concert-grand",
+ "name": "Concert Grand",
+ "kind": "keys",
+ "source": {
+  "title": "Osiris Piano",
+  "author": "SFZ Instruments",
+  "licence": "CC0-1.0",
+  "repo": "https://github.com/sfzinstruments/Osiris_Piano",
+  "commit": "18c6afccb60cff458edbf7c394571783e074e1e9"
+ },
+ "budget_s": 300,
+ "file": "UC/{mic}/Piano_UC_Mic{mic}_{note}_vl{vl}.flac",
+ "mics": {
+  "A": [
+   1.0,
+   0.0
+  ]
+ },
+ "octave": 2,
+ "layers": [
+  "1",
+  "2"
+ ],
+ "min_gap": 3,
+ "max_s": [
+  6.0,
+  2.0
+ ]
+}

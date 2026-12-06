@@ -9,9 +9,9 @@ fetches only the files it needs (a blob-less clone in --src, default ~/.cache/nu
 decodes them with ffmpeg at 44.1 kHz, mixes the microphones to stereo, trims the silence,
 normalises the whole set to a -1 dBFS peak, and writes
 
-    sets/<kind>s/<id>.flac   every zone one after another, stereo, 24-bit, 44.1 kHz
-    sets/<kind>s/<id>.txt    the zone map (FORMAT.md), plain numbers for JSFX file_var()
-    sets/<kind>s/<id>.json   name, source, licence and the zones in words
+    sets/kits|keys/<id>.flac every zone one after another, stereo, 24-bit, 44.1 kHz
+    sets/kits|keys/<id>.txt  the zone map (FORMAT.md), plain numbers for JSFX file_var()
+    sets/kits|keys/<id>.json name, source, licence and the zones in words
 
 and updates sources.json (the licence ledger) with the set's checksums. Nothing else is read
 or written. Run it again after changing a recipe; the output only depends on the recipe and
@@ -152,14 +152,8 @@ def vel_ranges(n):
     return [(127 * i // n + 1, 127 * (i + 1) // n) for i in range(n)]
 
 
-def build(recipe_path, cache, ysfx):
-    recipe = json.load(open(recipe_path))
-    lic = recipe["source"]["licence"]
-    if lic not in ALLOWED:
-        raise SystemExit(f"licence {lic} is not allowed")
-    src = (RenderSource(recipe["source"], cache, ysfx) if "plugin" in recipe["source"]
-           else Source(recipe["source"], cache))
-    mics = recipe.get("mics", {})
+def collect_kit(recipe, src, mics):
+    """A kit: one pad per key, its velocity layers and round robins named in the recipe."""
     zones, audio = [], []
     for pad in recipe["zones"]:
         vls, rrs = pad.get("vl", [None]), pad.get("rr", [None])
@@ -188,6 +182,137 @@ def build(recipe_path, cache, ysfx):
                               "vel_lo": vlo, "vel_hi": vhi, "rr": ri + 1, "len": len(x),
                               "choke": pad.get("choke", 0), "file": pat})
                 audio.append(x)
+    return zones, audio
+
+
+NOTE_PC = {"c": 0, "d": 2, "e": 4, "f": 5, "g": 7, "a": 9, "b": 11}
+TOKEN_RX = {"note": r"(?P<note>[A-Ga-g][#b]?-?\d+)", "vl": r"(?P<vl>[A-Za-z0-9]+?)", "rr": r"(?P<rr>\d+)"}
+
+
+def note_midi(name, octave):
+    """A note name (C4, F#2, Ab1, a-1) as a MIDI key; octave is what the source's octave 0 adds
+    (1 when its C4 is key 60)."""
+    m = re.fullmatch(r"([A-Ga-g])([#b]?)(-?\d+)", name)
+    pc = NOTE_PC[m.group(1).lower()] + {"#": 1, "b": -1, "": 0}[m.group(2)]
+    return 12 * (int(m.group(3)) + octave) + pc
+
+
+def pattern_rx(pattern):
+    """The recipe's file pattern as a regex: {note}, {vl}, {rr} captured, {mic} and * free."""
+    rx = re.escape(pattern).replace(re.escape("*"), "[^/]*")
+    rx = rx.replace(re.escape("{mic}"), "[^/]+?")
+    for tok, sub in TOKEN_RX.items():
+        rx = rx.replace(re.escape("{" + tok + "}"), sub, 1).replace(re.escape("{" + tok + "}"), f"(?P={tok})")
+    return re.compile(rx)
+
+
+def pitch_hz(x, root):
+    """The fundamental of a note near its start (harmonic product spectrum), searched within an
+    octave and a half around the expected pitch and a further octave either way, to catch an
+    octave misnamed in the source."""
+    m = x.mean(axis=1)
+    a = int(0.03 * SR)
+    seg = m[a:a + int(0.5 * SR)]
+    if len(seg) < 2048:
+        seg = m[:int(0.5 * SR)]
+    n = 1 << 18
+    spec = np.abs(np.fft.rfft(seg * np.hanning(len(seg)), n))
+    hps = spec.copy()
+    for h in (2, 3):
+        d = spec[::h]
+        hps[:len(d)] *= d
+        hps[len(d):] = 0
+    f = np.fft.rfftfreq(n, 1.0 / SR)
+    want = 440.0 * 2 ** ((root - 69) / 12)
+    band = (f > want / 2.8) & (f < want * 2.8) & (f > 20)
+    i = np.argmax(np.where(band, hps, 0))
+    return f[i]
+
+
+def collect_keys(recipe, src, mics):
+    """A multisampled instrument: the notes the pattern finds, thinned to a root every min_gap
+    semitones, each root over the keys nearest to it (a key between two roots takes the higher,
+    pitched down), its velocity layers (softest first) and up to max_rr round robins."""
+    pat = recipe["file"]
+    rx = pattern_rx(pat)
+    octave = recipe.get("octave", 1)
+    found = {}
+    for f in src.match(re.sub(r"\{(note|vl|rr|mic)\}", "*", pat)):
+        m = rx.fullmatch(f)
+        if not m:
+            continue
+        g = m.groupdict()
+        key = note_midi(g["note"], octave)
+        found.setdefault(key, {}).setdefault(g.get("vl"), {})[g.get("rr")] = g
+    lo_root, hi_root = recipe.get("roots", [0, 127])
+    avail = sorted(k for k in found if lo_root <= k <= hi_root)
+    if not avail:
+        raise SystemExit(f"no note matches {pat}")
+    gap = recipe.get("min_gap", 1)
+    roots = [avail[0]]
+    for k in avail[1:]:
+        if k - roots[-1] >= gap:
+            roots.append(k)
+    if roots[-1] != avail[-1] and avail[-1] - roots[-1] >= gap / 2:
+        roots.append(avail[-1])
+    layers = recipe.get("layers", [None])
+    max_rr = recipe.get("max_rr", 1)
+    klo, khi = recipe.get("keys", [21, 108])
+    s0, s1 = recipe.get("max_s", [4.0, 2.0]) if isinstance(recipe.get("max_s"), list) else [recipe.get("max_s", 3.0)] * 2
+    zones, audio, offsets = [], [], []
+    for ri, r in enumerate(roots):
+        lo = klo if ri == 0 else (roots[ri - 1] + r) // 2 + 1
+        hi = khi if ri == len(roots) - 1 else (r + roots[ri + 1]) // 2
+        t = (r - roots[0]) / max(1, roots[-1] - roots[0])
+        max_s = s0 * (s1 / s0) ** t
+        have = found[r]
+        for li, (vlo, vhi) in enumerate(vel_ranges(len(layers))):
+            vl = layers[li]
+            if vl not in have:
+                # the source misses this layer at this note: the nearest layer it has stands in
+                near = sorted((abs(layers.index(v) - li), layers.index(v)) for v in have if v in layers)
+                vl = layers[near[0][1]]
+            rrs = sorted(have[vl], key=lambda v: int(v) if v and v.isdigit() else 0)[:max_rr]
+            for rn, rr in enumerate(rrs):
+                g = have[vl][rr]
+                path = pat
+                for tok in ("note", "vl", "rr"):
+                    if g.get(tok) is not None:
+                        path = path.replace("{" + tok + "}", g[tok])
+                x = mix_hit(src, recipe, path, mics) * 10 ** (recipe.get("gain_db", 0.0) / 20)
+                x = trim(x, max_s, floor_db=recipe.get("floor_db", -60.0))
+                f0 = pitch_hz(x, r)
+                offsets.append(12 * np.log2(f0 / (440.0 * 2 ** ((r - 69) / 12))))
+                zones.append({"name": f"key {r} layer {vl}", "key_lo": lo, "key_hi": hi, "root": r,
+                              "vel_lo": vlo, "vel_hi": vhi, "rr": rn + 1, "len": len(x), "choke": 0,
+                              "file": path})
+                audio.append(x)
+    med = float(np.median(offsets))
+    # the detector can take the second harmonic of a deep piano note, or miss the weak
+    # fundamental of a high one: an octave away counts as in tune, the median catches a
+    # misnamed octave
+    o = np.array(offsets)
+    off = int(np.sum(np.abs(o - 12 * np.round(o / 12)) > 0.5))
+    print(f"{recipe['id']}: roots {roots[0]}..{roots[-1]} ({len(roots)}), pitch median {med:+.2f} st, "
+          f"{off} of {len(offsets)} notes more than 50 cents from a whole octave of their name")
+    if abs(med) > 0.5 and recipe.get("pitch_check", True):
+        raise SystemExit(f"{recipe['id']}: the notes sound {med:+.2f} semitones from their names; "
+                         f"check the recipe's octave")
+    return zones, audio
+
+
+def build(recipe_path, cache, ysfx):
+    recipe = json.load(open(recipe_path))
+    lic = recipe["source"]["licence"]
+    if lic not in ALLOWED:
+        raise SystemExit(f"licence {lic} is not allowed")
+    src = (RenderSource(recipe["source"], cache, ysfx) if "plugin" in recipe["source"]
+           else Source(recipe["source"], cache))
+    mics = recipe.get("mics", {})
+    if recipe["kind"] == "keys":
+        zones, audio = collect_keys(recipe, src, mics)
+    else:
+        zones, audio = collect_kit(recipe, src, mics)
     total = sum(len(a) for a in audio)
     budget = int(recipe.get("budget_s", 120) * SR)
     if total > budget:
@@ -200,7 +325,7 @@ def build(recipe_path, cache, ysfx):
         pos += len(a)
     allx = np.concatenate(audio) * g
     kind = recipe["kind"]
-    outdir = os.path.join(ROOT, "sets", kind + "s")
+    outdir = os.path.join(ROOT, "sets", {"kit": "kits", "keys": "keys"}[kind])
     os.makedirs(outdir, exist_ok=True)
     base = os.path.join(outdir, recipe["id"])
     pcm = np.clip(np.round(allx * 8388607.0), -8388608, 8388607).astype("<i4")

@@ -1,0 +1,30 @@
+{
+ "id": "green-guitar",
+ "name": "Green Guitar",
+ "kind": "keys",
+ "source": {
+  "title": "Black and Green Guitars",
+  "author": "Karoryfer Samples",
+  "licence": "CC0-1.0",
+  "repo": "https://github.com/sfzinstruments/karoryfer.black-and-green-guitars",
+  "commit": "b3b3249d37dc977a1a297bd2dc053e6d9b6b805c"
+ },
+ "budget_s": 300,
+ "file": "Samples/green/ord/twang_{note}_{vl}_rr{rr}.wav",
+ "octave": 0,
+ "layers": [
+  "p",
+  "mf",
+  "f"
+ ],
+ "max_rr": 2,
+ "min_gap": 3,
+ "keys": [
+  28,
+  96
+ ],
+ "max_s": [
+  4.0,
+  2.0
+ ]
+}

@@ -16,6 +16,22 @@
     "sets/kits/big-rusty.txt": "49e81413bf54426bda34040ccdd9fc0a4dd4a1a2e5bc1c950ac02cd8aaa4cf3a"
    }
   },
+  "concert-grand": {
+   "name": "Concert Grand",
+   "kind": "keys",
+   "recipe": "recipes/keys/concert-grand.json",
+   "source": {
+    "title": "Osiris Piano",
+    "author": "SFZ Instruments",
+    "licence": "CC0-1.0",
+    "repo": "https://github.com/sfzinstruments/Osiris_Piano",
+    "commit": "18c6afccb60cff458edbf7c394571783e074e1e9"
+   },
+   "files": {
+    "sets/keys/concert-grand.flac": "03a8460499044c456e5ef4a400f988ca8087a1202c58c572f0a0b8e4ec52ef95",
+    "sets/keys/concert-grand.txt": "028a7dfc4b66da5712b4631070c5ed815dfbdedc8acd3d206548b0a553b608d0"
+   }
+  },
   "deep-boom": {
    "name": "Deep Boom",
    "kind": "kit",
@@ -31,6 +47,22 @@
    "files": {
     "sets/kits/deep-boom.flac": "b455c0f4ce8caef9931c9ae22d30c2da91474e4b5df8cb56a56215d3c8048b2e",
     "sets/kits/deep-boom.txt": "427bd1ea273515e33ee5742a56e6f29434f93fb919bf40569b8d294cee535cb4"
+   }
+  },
+  "green-guitar": {
+   "name": "Green Guitar",
+   "kind": "keys",
+   "recipe": "recipes/keys/green-guitar.json",
+   "source": {
+    "title": "Black and Green Guitars",
+    "author": "Karoryfer Samples",
+    "licence": "CC0-1.0",
+    "repo": "https://github.com/sfzinstruments/karoryfer.black-and-green-guitars",
+    "commit": "b3b3249d37dc977a1a297bd2dc053e6d9b6b805c"
+   },
+   "files": {
+    "sets/keys/green-guitar.flac": "f09610c6f2c6de01507ea0660d6df2685f5e7bfc8fa379abc855b3e0194bae32",
+    "sets/keys/green-guitar.txt": "12b00814f5a31e651049c1fb8c12bbf7063ad358ebb107666c4c7359b52f8eaf"
    }
   },
   "lofi-dust": {
@@ -50,6 +82,38 @@
     "sets/kits/lofi-dust.txt": "f6ad78957daeed11a9daa3d16221862eccb2eb080212daa10aedba95f4737c68"
    }
   },
+  "marimba": {
+   "name": "Marimba",
+   "kind": "keys",
+   "recipe": "recipes/keys/marimba.json",
+   "source": {
+    "title": "Versilian Community Sample Library",
+    "author": "Versilian Studios",
+    "licence": "CC0-1.0",
+    "repo": "https://github.com/sgossner/VCSL",
+    "commit": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+   },
+   "files": {
+    "sets/keys/marimba.flac": "dc73b42f2617bee5b0a9465059c709b8c1ba0c8d6037309bbb5b645d6ee75694",
+    "sets/keys/marimba.txt": "52f2221fb3618873eaed7de2e3c88db2ff16277694473b56579aa08dd8779fbc"
+   }
+  },
+  "pizz-bass": {
+   "name": "Pizz Bass",
+   "kind": "keys",
+   "recipe": "recipes/keys/pizz-bass.json",
+   "source": {
+    "title": "Meatbass",
+    "author": "Karoryfer Samples",
+    "licence": "CC0-1.0",
+    "repo": "https://github.com/sfzinstruments/karoryfer.meatbass",
+    "commit": "ac9e859564bda286ab5ec672d00ff1aa2fef2895"
+   },
+   "files": {
+    "sets/keys/pizz-bass.flac": "568a85d939ad54358b9ed7be30decd58668fe3f4b8d0e95f9145ff1896eedd7d",
+    "sets/keys/pizz-bass.txt": "9a43804894dab8d6b070120556a115e759ca40b0cd24cdccb48045273f4c2d08"
+   }
+  },
   "punch-box": {
    "name": "Punch Box",
    "kind": "kit",
@@ -65,6 +129,38 @@
    "files": {
     "sets/kits/punch-box.flac": "b74cd601aa9717b9cd2456233273fa72670271c9ff34e8b6c2bb17e455ddeae7",
     "sets/kits/punch-box.txt": "b09c29bca336efd64eef9ee26d5a38378dcba4d78ecc44259a69b27cb22acd14"
+   }
+  },
+  "salamander-grand": {
+   "name": "Salamander Grand",
+   "kind": "keys",
+   "recipe": "recipes/keys/salamander-grand.json",
+   "source": {
+    "title": "Salamander Grand Piano v3",
+    "author": "Alexander Holm",
+    "licence": "CC-BY-3.0",
+    "repo": "https://github.com/sfzinstruments/SalamanderGrandPiano",
+    "commit": "3382bf9496bba2486f5ab0de55a264d1dfc38404"
+   },
+   "files": {
+    "sets/keys/salamander-grand.flac": "0840aa508d853b05c5ed9e0e9f48dc231f1664d0a3c003fc35d1f5bfb41c3202",
+    "sets/keys/salamander-grand.txt": "f113b30cc8debf4f38a3b176a9aa5019bd53e969438188c17f2d84bd3571bd95"
+   }
+  },
+  "scary-piano": {
+   "name": "Scary Piano",
+   "kind": "keys",
+   "recipe": "recipes/keys/scary-piano.json",
+   "source": {
+    "title": "Scarypiano",
+    "author": "Karoryfer Samples",
+    "licence": "CC0-1.0",
+    "repo": "https://github.com/sfzinstruments/karoryfer.scarypiano",
+    "commit": "46305e8cb71239bfa861fbe8487dd12b8d8de40c"
+   },
+   "files": {
+    "sets/keys/scary-piano.flac": "7fea742d27a3e131fd7cdc7c35a45f001c1f6dfd0cb5618ed8d4fa2e8725311f",
+    "sets/keys/scary-piano.txt": "5f0c9e91cf314edea607f54e567e66976f35cd15a3b35e55c69e1309122bc53b"
    }
   },
   "swirly": {
@@ -97,6 +193,38 @@
    "files": {
     "sets/kits/unruly-sticks.flac": "1605d5ebf3b3ef6cd204f5f24667d154c44e16da1d37c840932e1f98fa758952",
     "sets/kits/unruly-sticks.txt": "72a16123ea0fc383bf4c249484b14d1654e5057e4e2d60cb5123a0d4a3bfcd7e"
+   }
+  },
+  "upright-piano": {
+   "name": "Upright Piano",
+   "kind": "keys",
+   "recipe": "recipes/keys/upright-piano.json",
+   "source": {
+    "title": "Versilian Community Sample Library",
+    "author": "Versilian Studios",
+    "licence": "CC0-1.0",
+    "repo": "https://github.com/sgossner/VCSL",
+    "commit": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+   },
+   "files": {
+    "sets/keys/upright-piano.flac": "977493cd0c26dab72e21666a81ae2b1802beefc0eb0839e4faadca596d48108d",
+    "sets/keys/upright-piano.txt": "1d2ceaf283cc79cae8057fe564de88d6e888df1c4bd351ea810dd2c04ca3b63b"
+   }
+  },
+  "vibraphone": {
+   "name": "Vibraphone",
+   "kind": "keys",
+   "recipe": "recipes/keys/vibraphone.json",
+   "source": {
+    "title": "Versilian Community Sample Library",
+    "author": "Versilian Studios",
+    "licence": "CC0-1.0",
+    "repo": "https://github.com/sgossner/VCSL",
+    "commit": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+   },
+   "files": {
+    "sets/keys/vibraphone.flac": "6c162bbe717c864a7ddc6a31b3cfb57265b2efb31a89e9abd291e1f018bef6f8",
+    "sets/keys/vibraphone.txt": "78955e3a0031e65e88773345af378efc52801086a23c44895a3cc15ebc8d23a1"
    }
   },
   "vintage-box": {

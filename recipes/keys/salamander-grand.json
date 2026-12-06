@@ -1,0 +1,25 @@
+{
+ "id": "salamander-grand",
+ "name": "Salamander Grand",
+ "kind": "keys",
+ "source": {
+  "title": "Salamander Grand Piano v3",
+  "author": "Alexander Holm",
+  "licence": "CC-BY-3.0",
+  "repo": "https://github.com/sfzinstruments/SalamanderGrandPiano",
+  "commit": "3382bf9496bba2486f5ab0de55a264d1dfc38404"
+ },
+ "budget_s": 300,
+ "file": "Samples/{note}v{vl}.flac",
+ "octave": 1,
+ "layers": [
+  "4",
+  "9",
+  "14"
+ ],
+ "min_gap": 3,
+ "max_s": [
+  5.0,
+  1.5
+ ]
+}
