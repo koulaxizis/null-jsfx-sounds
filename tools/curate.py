@@ -52,13 +52,37 @@ class Source:
     def match(self, pattern):
         return sorted(f for f in self.files if fnmatch.fnmatchcase(f, pattern))
 
-    def read(self, path):
-        """The file decoded to float64 frames at 44.1 kHz, shape (n, channels)."""
+    def local(self, path):
         local = os.path.join(self.blobs, path.replace("/", "__"))
         if not os.path.exists(local):
             data = run(["git", "-C", self.dir, "show", f"{self.commit}:{path}"]).stdout
             with open(local, "wb") as f:
                 f.write(data)
+        return local
+
+    def loop(self, path):
+        """The first sustain loop of a WAV's smpl chunk, as (start, end) frames at 44.1 kHz with
+        end exclusive, or None."""
+        d = open(self.local(path), "rb").read()
+        if d[:4] != b"RIFF" or d[8:12] != b"WAVE":
+            return None
+        i, rate, found = 12, SR, None
+        while i + 8 <= len(d):
+            cid, size = d[i:i + 4], int.from_bytes(d[i + 4:i + 8], "little")
+            if cid == b"fmt ":
+                rate = int.from_bytes(d[i + 12:i + 16], "little")
+            if cid == b"smpl" and int.from_bytes(d[i + 36:i + 40], "little") > 0:
+                a = int.from_bytes(d[i + 52:i + 56], "little")
+                b = int.from_bytes(d[i + 56:i + 60], "little")
+                found = (a, b + 1)
+            i += 8 + size + (size & 1)
+        if not found:
+            return None
+        return tuple(int(round(v * SR / rate)) for v in found)
+
+    def read(self, path):
+        """The file decoded to float64 frames at 44.1 kHz, shape (n, channels)."""
+        local = self.local(path)
         ch = int(run(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries",
                       "stream=channels", "-of", "csv=p=0", local]).stdout.decode().split()[0])
         raw = run(["ffmpeg", "-v", "error", "-i", local, "-ar", str(SR), "-f", "f64le",
@@ -148,6 +172,85 @@ def trim(x, max_s, floor_db=-60.0, head_db=-50.0, fade_ms=10.0):
     return y
 
 
+def onset(x, head_db=-50.0):
+    """The frame trim() starts at: 1 ms before the signal first reaches head_db of its peak."""
+    a = np.max(np.abs(x), axis=1)
+    on = np.nonzero(a >= a.max() * 10 ** (head_db / 20))[0][0]
+    return max(0, on - int(0.001 * SR))
+
+
+def ncorr(t, m, lo, hi):
+    """Normalised correlation of template t with every window of m ending at lo..hi-1, and the
+    level of each window over the template's, in dB."""
+    n = len(t)
+    seg = m[lo - n:hi]
+    size = 1 << int(np.ceil(np.log2(len(seg) + n)))
+    c = np.fft.irfft(np.fft.rfft(seg, size) * np.conj(np.fft.rfft(t, size)), size)[:len(seg) - n + 1]
+    e = np.concatenate([[0.0], np.cumsum(seg * seg)])
+    win = np.sqrt(np.maximum(e[n:] - e[:-n], 1e-30))
+    tn = np.sqrt(np.sum(t * t)) + 1e-30
+    return c / (win * tn), 20 * np.log10(win / tn)
+
+
+def env_db(m, w=int(0.05 * SR)):
+    """The level of m in dB, every w frames (one value per window)."""
+    n = len(m) // w
+    return 20 * np.log10(np.sqrt((m[:n * w].reshape(n, w) ** 2).mean(axis=1)) + 1e-9)
+
+
+def bake_loop(y, s, e, X):
+    """y cut at the loop end e, its last X frames crossfaded into the X frames before the loop
+    start s, so the jump from e to s is seamless: a linear crossfade when the two windows are
+    alike, an equal-power one when not (an ensemble with vibrato), so the level holds."""
+    X = min(X, s, e - s)
+    out = y[:e].copy()
+    if X <= 0:
+        return out, 1.0
+    a, b = y[s - X:s].mean(axis=1), y[e - X:e].mean(axis=1)
+    corr = float(np.dot(a, b) / (np.sqrt(np.dot(a, a) * np.dot(b, b)) + 1e-30))
+    w = np.linspace(0.0, 1.0, X, endpoint=False)[:, None]
+    if corr >= 0.8:
+        fo, fi = 1.0 - w, w
+    else:
+        fo, fi = np.cos(0.5 * np.pi * w), np.sin(0.5 * np.pi * w)
+    out[e - X:e] = y[e - X:e] * fo + y[s - X:s] * fi
+    return out, corr
+
+
+def auto_loop(y, spec):
+    """A sustain loop for a note that has none: the loop start s (from from_s on) and end e
+    (about len_s later) whose crossfade windows (xfade_s before each) are most alike in shape
+    and level, among them the one whose level moves least inside the loop, so it does not pump
+    on every pass. Returns the audio baked by bake_loop and (s, e) and the windows' likeness."""
+    m = y.mean(axis=1)
+    X = int(spec.get("xfade_s", 0.15) * SR)
+    L = int(spec.get("len_s", 1.0) * SR)
+    s0 = max(X, int(spec.get("from_s", 0.8) * SR))
+    env = env_db(m)
+    w = int(0.05 * SR)
+    best = (-1e9, 0, 0)
+    for k in range(8):
+        s = s0 + k * int(0.04 * SR)
+        lo = s + int(0.75 * L)
+        hi = min(len(m) - 4, s + int(1.25 * L))
+        if hi - lo < 64:
+            continue
+        c, db = ncorr(m[s - X:s], m, lo, hi)
+        score = c - 0.1 * np.abs(db)
+        for j in np.argsort(score)[-24:]:
+            e = lo + int(j)
+            body = env[s // w:max(s // w + 1, e // w)]
+            ripple = float(body.max() - body.min())
+            sc = float(score[j]) - spec.get("ripple_w", 0.03) * ripple
+            if sc > best[0]:
+                best = (sc, s, e)
+    _, s, e = best
+    if e == 0:
+        raise SystemExit("note too short for its loop")
+    out, corr = bake_loop(y, s, e, X)
+    return out, (s, e), corr
+
+
 def vel_ranges(n):
     return [(127 * i // n + 1, 127 * (i + 1) // n) for i in range(n)]
 
@@ -232,22 +335,35 @@ def pitch_hz(x, root):
 def collect_keys(recipe, src, mics):
     """A multisampled instrument: the notes the pattern finds, thinned to a root every min_gap
     semitones, each root over the keys nearest to it (a key between two roots takes the higher,
-    pitched down), its velocity layers (softest first) and up to max_rr round robins."""
-    pat = recipe["file"]
-    rx = pattern_rx(pat)
-    octave = recipe.get("octave", 1)
+    pitched down), its velocity layers (softest first) and up to max_rr round robins.
+
+    "parts" lists several sources of one instrument (a string section: cellos, violas, violins),
+    each with its own file pattern, octave, layers and the range of roots it gives; they share
+    the keyboard. "loop" gives the notes a sustain loop: {"mode": "smpl"} takes the loop of the
+    WAV files (crossfaded over xfade_s, 0.05 s by default), {"mode": "auto", "from_s", "len_s", "xfade_s"} finds one (auto_loop); a looped
+    note ends at its loop end, followed by the three frames at its loop start, so the 4-point
+    interpolation reads across the jump."""
+    parts = recipe.get("parts") or [recipe]
     found = {}
-    for f in src.match(re.sub(r"\{(note|vl|rr|mic)\}", "*", pat)):
-        m = rx.fullmatch(f)
-        if not m:
-            continue
-        g = m.groupdict()
-        key = note_midi(g["note"], octave)
-        found.setdefault(key, {}).setdefault(g.get("vl"), {})[g.get("rr")] = g
-    lo_root, hi_root = recipe.get("roots", [0, 127])
-    avail = sorted(k for k in found if lo_root <= k <= hi_root)
+    for pi, part in enumerate(parts):
+        pat = part["file"]
+        rx = pattern_rx(pat)
+        octave = part.get("octave", recipe.get("octave", 1))
+        lo_root, hi_root = part.get("roots", recipe.get("roots", [0, 127]))
+        for f in src.match(re.sub(r"\{(note|vl|rr|mic)\}", "*", pat)):
+            m = rx.fullmatch(f)
+            if not m:
+                continue
+            g = m.groupdict()
+            key = note_midi(g["note"], octave)
+            if not lo_root <= key <= hi_root:
+                continue
+            if key in found and found[key][0] != pi:
+                continue
+            found.setdefault(key, (pi, {}))[1].setdefault(g.get("vl"), {})[g.get("rr")] = g
+    avail = sorted(found)
     if not avail:
-        raise SystemExit(f"no note matches {pat}")
+        raise SystemExit(f"no note matches {parts[0]['file']}")
     gap = recipe.get("min_gap", 1)
     roots = [avail[0]]
     for k in avail[1:]:
@@ -255,18 +371,23 @@ def collect_keys(recipe, src, mics):
             roots.append(k)
     if roots[-1] != avail[-1] and avail[-1] - roots[-1] >= gap / 2:
         roots.append(avail[-1])
-    layers = recipe.get("layers", [None])
     max_rr = recipe.get("max_rr", 1)
     klo, khi = recipe.get("keys", [21, 108])
     s0, s1 = recipe.get("max_s", [4.0, 2.0]) if isinstance(recipe.get("max_s"), list) else [recipe.get("max_s", 3.0)] * 2
-    zones, audio, offsets = [], [], []
+    loop = recipe.get("loop")
+    nlayers = len(parts[0].get("layers", recipe.get("layers", [None])))
+    zones, audio, offsets, corrs = [], [], [], []
     for ri, r in enumerate(roots):
         lo = klo if ri == 0 else (roots[ri - 1] + r) // 2 + 1
         hi = khi if ri == len(roots) - 1 else (r + roots[ri + 1]) // 2
         t = (r - roots[0]) / max(1, roots[-1] - roots[0])
         max_s = s0 * (s1 / s0) ** t
-        have = found[r]
-        for li, (vlo, vhi) in enumerate(vel_ranges(len(layers))):
+        pi, have = found[r]
+        part = parts[pi]
+        pat = part["file"]
+        layers = part.get("layers", recipe.get("layers", [None]))
+        pmics = part.get("mics", mics)
+        for li, (vlo, vhi) in enumerate(vel_ranges(nlayers)):
             vl = layers[li]
             if vl not in have:
                 # the source misses this layer at this note: the nearest layer it has stands in
@@ -279,14 +400,35 @@ def collect_keys(recipe, src, mics):
                 for tok in ("note", "vl", "rr"):
                     if g.get(tok) is not None:
                         path = path.replace("{" + tok + "}", g[tok])
-                x = mix_hit(src, recipe, path, mics) * 10 ** (recipe.get("gain_db", 0.0) / 20)
-                x = trim(x, max_s, floor_db=recipe.get("floor_db", -60.0))
+                gain_db = recipe.get("gain_db", 0.0) + (part.get("gain_db", 0.0) if part is not recipe else 0.0)
+                x = mix_hit(src, recipe, path, pmics) * 10 ** (gain_db / 20)
+                lp = None
+                if loop:
+                    a = onset(x)
+                    if loop["mode"] == "smpl":
+                        sl = src.loop(src.match(path.replace("{mic}", "*"))[0])
+                        if sl is None:
+                            raise SystemExit(f"{path} has no loop")
+                        ls, le = int(sl[0] - a), int(sl[1] - a)
+                        x, c = bake_loop(x[a:], ls, le, int(loop.get("xfade_s", 0.05) * SR))
+                        corrs.append(c)
+                    else:
+                        x, (ls, le), c = auto_loop(x[a:], loop)
+                        ls, le = int(ls), int(le)
+                        corrs.append(c)
+                    x = np.concatenate([x, x[ls:ls + 3]])
+                    lp = (ls, le - ls)
+                else:
+                    x = trim(x, max_s, floor_db=recipe.get("floor_db", -60.0))
                 f0 = pitch_hz(x, r)
                 offsets.append(12 * np.log2(f0 / (440.0 * 2 ** ((r - 69) / 12))))
                 zones.append({"name": f"key {r} layer {vl}", "key_lo": lo, "key_hi": hi, "root": r,
                               "vel_lo": vlo, "vel_hi": vhi, "rr": rn + 1, "len": len(x), "choke": 0,
+                              "loop_start": lp[0] if lp else 0, "loop_len": lp[1] if lp else 0,
                               "file": path})
                 audio.append(x)
+    if corrs:
+        print(f"{recipe['id']}: auto loops, crossfade likeness min {min(corrs):.3f} median {float(np.median(corrs)):.3f}")
     if recipe.get("even", True):
         # recordings rarely keep a layer's loudness from note to note: each zone is brought to
         # the median peak of its layer, so a layer plays evenly over the keyboard and the
@@ -347,13 +489,15 @@ def build(recipe_path, cache, ysfx):
     with open(base + ".txt", "w") as f:
         f.write(f"{FORMAT_VERSION}\n{SR}\n2\n{total}\n{len(zones)}\n")
         for z in zones:
-            f.write(",".join(str(z[k]) for k in ("key_lo", "key_hi", "root", "vel_lo", "vel_hi",
-                                                  "rr", "start", "len")) + f",0,0,{z['choke']}\n")
+            f.write(",".join(str(z.get(k, 0)) for k in ("key_lo", "key_hi", "root", "vel_lo", "vel_hi",
+                                                  "rr", "start", "len", "loop_start", "loop_len",
+                                                  "choke")) + "\n")
     meta = {k: recipe[k] for k in ("id", "name", "kind")}
     meta["source"] = recipe["source"]
     meta["seconds"] = round(total / SR, 2)
     meta["zones"] = [{k: z[k] for k in ("name", "key_lo", "key_hi", "root", "vel_lo", "vel_hi",
-                                         "rr", "start", "len", "choke", "file")} for z in zones]
+                                         "rr", "start", "len", "loop_start", "loop_len", "choke", "file")
+                      if k in z} for z in zones]
     json.dump(meta, open(base + ".json", "w"), indent=1)
     ledger_path = os.path.join(ROOT, "sources.json")
     ledger = json.load(open(ledger_path)) if os.path.exists(ledger_path) else {"sets": {}}

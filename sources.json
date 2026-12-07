@@ -49,6 +49,70 @@
     "sets/kits/deep-boom.txt": "427bd1ea273515e33ee5742a56e6f29434f93fb919bf40569b8d294cee535cb4"
    }
   },
+  "electric-bass": {
+   "name": "Electric Bass",
+   "kind": "keys",
+   "recipe": "recipes/keys/electric-bass.json",
+   "source": {
+    "title": "Black And Blue Basses",
+    "author": "Karoryfer Samples",
+    "licence": "CC0-1.0",
+    "repo": "https://github.com/sfzinstruments/karoryfer.black-and-blue-basses",
+    "commit": "6e7d674cdb41be7a54dbccb15472401ad01099b9"
+   },
+   "files": {
+    "sets/keys/electric-bass.flac": "bea3024b8f17c190959b465066a0c00f3536f7e8238fc54f47daae6b3d432ca5",
+    "sets/keys/electric-bass.txt": "4a49b8806462300cd4cc3672e413c59a17931e4eaa4291ba17c253547124a306"
+   }
+  },
+  "electric-guitar": {
+   "name": "Electric Guitar",
+   "kind": "keys",
+   "recipe": "recipes/keys/electric-guitar.json",
+   "source": {
+    "title": "Shiny Guitar",
+    "author": "Karoryfer Samples",
+    "licence": "CC0-1.0",
+    "repo": "https://github.com/sfzinstruments/karoryfer.shinyguitar",
+    "commit": "57243cca85277dbcc120ce17c6178032f93c80f3"
+   },
+   "files": {
+    "sets/keys/electric-guitar.flac": "283313301c779c575656c108fbf8a1d0f5572f52f6a0d3995facfa4dbec8e2fd",
+    "sets/keys/electric-guitar.txt": "0f8cb285f1bf1985648571725fe23f6a925041f4cc04be72bc8c57546852360c"
+   }
+  },
+  "flute": {
+   "name": "Flute",
+   "kind": "keys",
+   "recipe": "recipes/keys/flute.json",
+   "source": {
+    "title": "VSCO 2 Community Edition",
+    "author": "Versilian Studios",
+    "licence": "CC0-1.0",
+    "repo": "https://github.com/sgossner/VSCO-2-CE",
+    "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e"
+   },
+   "files": {
+    "sets/keys/flute.flac": "eaec8916f0b7b0221ada076da5175ab7ad86848826e777e0fe5e15f61017aaae",
+    "sets/keys/flute.txt": "f420b665f6aed05dda042bc47ab4648a58b981c95252f2062d672b072e2f6c8c"
+   }
+  },
+  "french-horn": {
+   "name": "French Horn",
+   "kind": "keys",
+   "recipe": "recipes/keys/french-horn.json",
+   "source": {
+    "title": "VSCO 2 Community Edition",
+    "author": "Versilian Studios",
+    "licence": "CC0-1.0",
+    "repo": "https://github.com/sgossner/VSCO-2-CE",
+    "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e"
+   },
+   "files": {
+    "sets/keys/french-horn.flac": "548e3960e88edfeb1936ec19961256ec406e9eafb337cf381b98c0e97ba5c832",
+    "sets/keys/french-horn.txt": "bd7666edd3f3ff156400e345bfbe21c6f6a846ccca0400d567bd8185fbee767d"
+   }
+  },
   "green-guitar": {
    "name": "Green Guitar",
    "kind": "keys",
@@ -96,6 +160,23 @@
    "files": {
     "sets/keys/marimba.flac": "1ed1270da21e83f1843f29875a0dc8c09e3fcdfcec0ba7fb21ec19f83b5d1e6e",
     "sets/keys/marimba.txt": "52f2221fb3618873eaed7de2e3c88db2ff16277694473b56579aa08dd8779fbc"
+   }
+  },
+  "organ": {
+   "name": "Organ",
+   "kind": "keys",
+   "recipe": "recipes/keys/organ.json",
+   "source": {
+    "title": "Versilian Community Sample Library",
+    "author": "Versilian Studios",
+    "licence": "CC0-1.0",
+    "repo": "https://github.com/sgossner/VCSL",
+    "commit": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+    "note": "pipe organ sampled by Simon Dalzell of Ivy Audio"
+   },
+   "files": {
+    "sets/keys/organ.flac": "848189309ced6903c62389ada03f4c754a65d3e5632ffc0c8021cca6b6526fd0",
+    "sets/keys/organ.txt": "793d0bb2693cdbda1e03231404ce65f0ff6dd06aaec2a2abfb349b6139c4cb59"
    }
   },
   "pizz-bass": {
@@ -147,6 +228,22 @@
     "sets/keys/salamander-grand.txt": "f113b30cc8debf4f38a3b176a9aa5019bd53e969438188c17f2d84bd3571bd95"
    }
   },
+  "sax": {
+   "name": "Sax",
+   "kind": "keys",
+   "recipe": "recipes/keys/sax.json",
+   "source": {
+    "title": "Bear Sax",
+    "author": "Karoryfer Samples",
+    "licence": "CC0-1.0",
+    "repo": "https://github.com/sfzinstruments/karoryfer.bear-sax",
+    "commit": "7abb3c652525a15dfac80e1b5dfbba9964ee568f"
+   },
+   "files": {
+    "sets/keys/sax.flac": "05fbdd75dc1a48bd91e78f2178c0932d5ba66b0b3c1a127ec5cc73a31b4ca7ef",
+    "sets/keys/sax.txt": "6bacc494f93cf462646a5ecf17e1ec62391dd6700007eb196765f73c434b476d"
+   }
+  },
   "scary-piano": {
    "name": "Scary Piano",
    "kind": "keys",
@@ -161,6 +258,22 @@
    "files": {
     "sets/keys/scary-piano.flac": "8e10304de8cd621b2ce820ce5fe78b6d061ff264f090219cb74cbd5cf322716f",
     "sets/keys/scary-piano.txt": "5f0c9e91cf314edea607f54e567e66976f35cd15a3b35e55c69e1309122bc53b"
+   }
+  },
+  "strings": {
+   "name": "Strings",
+   "kind": "keys",
+   "recipe": "recipes/keys/strings.json",
+   "source": {
+    "title": "VSCO 2 Community Edition",
+    "author": "Versilian Studios",
+    "licence": "CC0-1.0",
+    "repo": "https://github.com/sgossner/VSCO-2-CE",
+    "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e"
+   },
+   "files": {
+    "sets/keys/strings.flac": "3e5ce0af57d8d2b4ddeb05cfe98c4d73a1a3e4095617a93e3dffd42c7369ccc0",
+    "sets/keys/strings.txt": "c4575d4704a59a5aabb7d2be556643efb135fd0731b63525743bc173769b32ff"
    }
   },
   "swirly": {
@@ -258,6 +371,22 @@
    "files": {
     "sets/kits/virtuosity-jazz.flac": "733a846f461cb8f46f384474d82875281b1794ea1ea5c84e46644b17defaae5d",
     "sets/kits/virtuosity-jazz.txt": "6be786bc662be9cf2f621ed08fb5544127cd802c524bcf07c4936de2a21041a7"
+   }
+  },
+  "voice-ah": {
+   "name": "Voice Ah",
+   "kind": "keys",
+   "recipe": "recipes/keys/voice-ah.json",
+   "source": {
+    "title": "Legato Vocal Tutorial",
+    "author": "SFZ Instruments",
+    "licence": "CC0-1.0",
+    "repo": "https://github.com/sfzinstruments/legato_vocal_tutorial",
+    "commit": "fac6461ee4c7f498b23246eced644616fa58d2ec"
+   },
+   "files": {
+    "sets/keys/voice-ah.flac": "130d704360b97f6183225318e97b60034fa2fcef0f37274c09eec3e3208b8ad5",
+    "sets/keys/voice-ah.txt": "72cf85d22999cb15ca6bb2c71238850fcd1afec9c0efb68d31132c0e03116fa7"
    }
   }
  }

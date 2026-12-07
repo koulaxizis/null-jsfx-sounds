@@ -1,0 +1,30 @@
+{
+ "id": "flute",
+ "name": "Flute",
+ "kind": "keys",
+ "source": {
+  "title": "VSCO 2 Community Edition",
+  "author": "Versilian Studios",
+  "licence": "CC0-1.0",
+  "repo": "https://github.com/sgossner/VSCO-2-CE",
+  "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e"
+ },
+ "budget_s": 300,
+ "octave": 2,
+ "keys": [
+  55,
+  100
+ ],
+ "min_gap": 1,
+ "file": "Woodwinds/Flute/susvib/LDFlute_susvib_{note}_v1_1.wav",
+ "loop": {
+  "mode": "auto",
+  "from_s": 0.8,
+  "len_s": 1.0,
+  "xfade_s": 0.15
+ },
+ "roots": [
+  0,
+  93
+ ]
+}

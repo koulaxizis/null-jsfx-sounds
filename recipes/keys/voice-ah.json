@@ -1,0 +1,23 @@
+{
+ "id": "voice-ah",
+ "name": "Voice Ah",
+ "kind": "keys",
+ "source": {
+  "title": "Legato Vocal Tutorial",
+  "author": "SFZ Instruments",
+  "licence": "CC0-1.0",
+  "repo": "https://github.com/sfzinstruments/legato_vocal_tutorial",
+  "commit": "fac6461ee4c7f498b23246eced644616fa58d2ec"
+ },
+ "budget_s": 300,
+ "octave": 0,
+ "keys": [
+  24,
+  72
+ ],
+ "min_gap": 1,
+ "file": "Samples/vowel_sustain/a/vowel_a_{note}.wav",
+ "loop": {
+  "mode": "smpl"
+ }
+}

@@ -7,7 +7,7 @@ ledger = json.load(open(os.path.join(ROOT, "sources.json")))
 by_src = {}
 for sid, s in ledger["sets"].items():
     src = s["source"]
-    by_src.setdefault((src["title"].split(",")[0], src["author"], src["licence"], src["repo"]), []).append(s["name"])
+    by_src.setdefault((src["title"].split(",")[0], src["author"], src["licence"], src["repo"]), []).append(s["name"] + (f" ({src['note']})" if src.get("note") else ""))
 lines = ["# Credits", "",
          "The sets of NULL JSFX Sounds are made from these sources. CC-BY sources require this credit;",
          "CC0 and MIT sources are credited too, with thanks.", ""]

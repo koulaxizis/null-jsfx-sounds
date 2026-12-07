@@ -1,0 +1,27 @@
+{
+ "id": "organ",
+ "name": "Organ",
+ "kind": "keys",
+ "source": {
+  "title": "Versilian Community Sample Library",
+  "author": "Versilian Studios",
+  "licence": "CC0-1.0",
+  "repo": "https://github.com/sgossner/VCSL",
+  "commit": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "note": "pipe organ sampled by Simon Dalzell of Ivy Audio"
+ },
+ "budget_s": 300,
+ "octave": 2,
+ "keys": [
+  21,
+  108
+ ],
+ "min_gap": 1,
+ "loop": {
+  "mode": "auto",
+  "from_s": 1.0,
+  "len_s": 2.0,
+  "xfade_s": 0.3
+ },
+ "file": "Aerophones/Edge-blown Aerophones/Pipe Organ/Loud/Rode_Man3Open_{note}.wav"
+}
