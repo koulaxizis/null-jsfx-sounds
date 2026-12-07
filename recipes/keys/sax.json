@@ -1,0 +1,27 @@
+{
+ "id": "sax",
+ "name": "Sax",
+ "kind": "keys",
+ "source": {
+  "title": "Bear Sax",
+  "author": "Karoryfer Samples",
+  "licence": "CC0-1.0",
+  "repo": "https://github.com/sfzinstruments/karoryfer.bear-sax",
+  "commit": "7abb3c652525a15dfac80e1b5dfbba9964ee568f"
+ },
+ "budget_s": 300,
+ "octave": 2,
+ "keys": [
+  24,
+  84
+ ],
+ "min_gap": 2,
+ "file": "Samples/{note}_looped_{vl}.wav",
+ "layers": [
+  "p",
+  "f"
+ ],
+ "loop": {
+  "mode": "smpl"
+ }
+}

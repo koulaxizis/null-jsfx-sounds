@@ -1,0 +1,29 @@
+{
+ "id": "electric-bass",
+ "name": "Electric Bass",
+ "kind": "keys",
+ "source": {
+  "title": "Black And Blue Basses",
+  "author": "Karoryfer Samples",
+  "licence": "CC0-1.0",
+  "repo": "https://github.com/sfzinstruments/karoryfer.black-and-blue-basses",
+  "commit": "6e7d674cdb41be7a54dbccb15472401ad01099b9"
+ },
+ "budget_s": 300,
+ "octave": 0,
+ "keys": [
+  21,
+  84
+ ],
+ "min_gap": 2,
+ "file": "Samples/darkblack/reg/darkblack_{note}_{vl}_rr{rr}.wav",
+ "layers": [
+  "mp",
+  "f"
+ ],
+ "max_rr": 2,
+ "max_s": [
+  3.0,
+  2.0
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "electric-guitar",
+ "name": "Electric Guitar",
+ "kind": "keys",
+ "source": {
+  "title": "Shiny Guitar",
+  "author": "Karoryfer Samples",
+  "licence": "CC0-1.0",
+  "repo": "https://github.com/sfzinstruments/karoryfer.shinyguitar",
+  "commit": "57243cca85277dbcc120ce17c6178032f93c80f3"
+ },
+ "budget_s": 300,
+ "octave": 1,
+ "keys": [
+  36,
+  96
+ ],
+ "min_gap": 1,
+ "file": "Samples/electric/{note}_vl{vl}_rr{rr}_2.wav",
+ "layers": [
+  "2",
+  "4"
+ ],
+ "max_rr": 2,
+ "max_s": [
+  4.0,
+  2.5
+ ]
+}

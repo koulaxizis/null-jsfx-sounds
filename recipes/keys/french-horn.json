@@ -1,0 +1,31 @@
+{
+ "id": "french-horn",
+ "name": "French Horn",
+ "kind": "keys",
+ "source": {
+  "title": "VSCO 2 Community Edition",
+  "author": "Versilian Studios",
+  "licence": "CC0-1.0",
+  "repo": "https://github.com/sgossner/VSCO-2-CE",
+  "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e"
+ },
+ "budget_s": 300,
+ "octave": 2,
+ "keys": [
+  24,
+  84
+ ],
+ "min_gap": 1,
+ "file": "Brass/F Horn/sus/MOHorn_sus_{note}_v{vl}_1.wav",
+ "layers": [
+  "1",
+  "2",
+  "3"
+ ],
+ "loop": {
+  "mode": "auto",
+  "from_s": 1.0,
+  "len_s": 1.0,
+  "xfade_s": 0.15
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "id": "strings",
+ "name": "Strings",
+ "kind": "keys",
+ "source": {
+  "title": "VSCO 2 Community Edition",
+  "author": "Versilian Studios",
+  "licence": "CC0-1.0",
+  "repo": "https://github.com/sgossner/VSCO-2-CE",
+  "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e"
+ },
+ "budget_s": 300,
+ "octave": 2,
+ "keys": [
+  24,
+  100
+ ],
+ "min_gap": 1,
+ "parts": [
+  {
+   "file": "Strings/Cello Section/susvib/susvib_{note}_v{vl}_1.wav",
+   "layers": [
+    "1",
+    "3"
+   ],
+   "roots": [
+    36,
+    55
+   ]
+  },
+  {
+   "file": "Strings/Viola Section/susvib/ViolaEns_susvib_{note}_v{vl}_1.wav",
+   "layers": [
+    "1",
+    "2"
+   ],
+   "roots": [
+    56,
+    64
+   ]
+  },
+  {
+   "file": "Strings/Violin Section/susVib/VlnEns_susVib_{note}_v{vl}.wav",
+   "layers": [
+    "1",
+    "2"
+   ],
+   "roots": [
+    65,
+    100
+   ]
+  }
+ ],
+ "loop": {
+  "mode": "auto",
+  "from_s": 1.5,
+  "len_s": 1.5,
+  "xfade_s": 0.3,
+  "ripple_w": 0.1
+ }
+}

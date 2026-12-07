@@ -40,14 +40,24 @@ meaning: 36 Kick, 37 Side Stick, 38 Snare, 39 Rimshot or Clap, 40 Snare 2, 41 Lo
 An instrument maps its notes over the keyboard: each sampled note (its `root`) covers the keys
 nearest to it, a key halfway between two roots going to the higher one (pitched down), with its
 velocity layers (softest first) and round robins. The keys outside the sampled range play the
-lowest or highest root. The sets here are decaying instruments (pianos, guitar, plucked bass,
-mallets), so their zones have no loop (`0 0`); a user set may give one, and Sample Keys then
-repeats it while the key or the sustain pedal is held.
+lowest or highest root. Decaying instruments (pianos, guitars, basses, mallets) have no loop
+(`0 0`). Sustained ones (Strings, French Horn, Flute, Sax, Organ, Voice Ah) have a sustain loop
+in every zone: Sample Keys repeats it for as long as the note sounds, also while Release fades
+it after the key is let go. A looped zone ends at its loop end and is followed by three more
+frames, a copy of the first three of the loop, so the 4-point interpolation reads across the
+jump; `len` counts them, `loop_start + loop_len` is the loop end.
 
 A keys recipe (`recipes/keys/`) names the source's files with a pattern of `{note}` (C4, F#2,
 Ab1), `{vl}` (the velocity layer as the source names it), `{rr}` and `{mic}`, the octave the
 source's octave 0 sits at, the layers to keep, how far apart the roots are (`min_gap`), the
-round robins (`max_rr`), the key range and the longest note (low and high). `tools/curate.py`
+round robins (`max_rr`), the key range and the longest note (low and high). `parts` lists
+several sources of one instrument that share the keyboard (Strings: cellos, violas, violins),
+each with its own pattern, octave, layers and range of roots. `loop` gives every note a sustain
+loop: `{"mode": "smpl"}` takes the loop of the source's WAV files (their `smpl` chunk),
+`{"mode": "auto", "from_s", "len_s", "xfade_s"}` finds one where the audio before the loop start
+and before the loop end are most alike in shape and level and the level inside the loop moves
+least; either way the loop end is crossfaded into the audio before the loop start (`xfade_s`),
+so the jump is seamless. `tools/curate.py`
 checks the pitch of every note against its name and stops when the octave is wrong, and
 brings every zone to the median peak of its velocity layer, so a layer plays evenly over the
 keyboard.
