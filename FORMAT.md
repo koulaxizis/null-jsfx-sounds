@@ -1,4 +1,4 @@
-# Sample set format, version 1
+# Sample set format, versions 1 and 2
 
 Every set is two files with the same name in `sets/kits/` (Drum Kit) or `sets/keys/` (Sample Keys):
 
@@ -62,7 +62,39 @@ checks the pitch of every note against its name and stops when the octave is wro
 brings every zone to the median peak of its velocity layer, so a layer plays evenly over the
 keyboard.
 
+## Version 2: converted SFZ instruments (Sample Keys' Set File, 4.3)
+
+Version 2 is not stored in this repository: `sfz2null` (in the NULL JSFX repository,
+`web/runtime/sfz2null.js` with its command line `tools/sfz2null.js`, the same code orOS Studio
+runs) writes it from an SFZ instrument, and Sample Keys plays it with Source on Set File from
+REAPER's `Data/null_jsfx_keys/studio`. A set is `<name>.txt` (the map), `<name>.json` (for
+people) and `audio/<name>.wav` (every sample once, stereo, 32-bit float, 44.1 kHz).
+
+`<name>.txt`, numbers only like version 1:
+
+| Position | Value |
+|---|---|
+| 1 | format version (2) |
+| 2 | sample rate of the audio (44100) |
+| 3 | channels (2) |
+| 4 | frames in the audio |
+| 5 | number of zones Z |
+| 6 | L, the length of the audio's path |
+| 7..6+L | the path's UTF-8 bytes, one number each: the audio inside `null_jsfx_keys` (e.g. `studio/audio/<name>.wav`), at most 240 |
+| then Z rows of 29 numbers | the 11 of version 1, then 18 more |
+
+The first 11 are version 1's, except that `rr` is the SFZ `seq_position` and `choke` is unused
+(0). The 18 more, in order: `volume` (dB), `pan` (-100..100), `tune` (cents, `transpose`
+included), `keytrack` (cents per key), `veltrack` (%), `delay`, `attack`, `hold`, `decay` (s),
+`sustain` (%), `release` (s), `loop_mode` (0 none, 1 one-shot, 2 continuous, 3 sustain),
+`trigger` (0 attack, 1 release), `lorand`, `hirand`, `group`, `off_by`, `seq_length`.
+
+A key plays every zone that matches it (its keys, velocities, trigger, a random number per note
+within `lorand..hirand`, and its place in the sequence of the zones with the same keys, lowest
+velocity and `seq_length`). The NULL JSFX Bible (Part II.1) gives the formulas.
+
 ## Limits
 
 A set stays within the JSFX memory of the instruments (32M values, `options:maxmem`):
-a kit at most 200 s of stereo audio, an instrument at most 300 s.
+a kit at most 200 s of stereo audio, an instrument at most 300 s, a converted SFZ instrument at most
+about 380 s at 44.1 kHz (the converter stops beyond).
