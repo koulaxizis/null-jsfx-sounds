@@ -97,6 +97,23 @@
     "sets/keys/flute.txt": "f420b665f6aed05dda042bc47ab4648a58b981c95252f2062d672b072e2f6c8c"
    }
   },
+  "found-objects": {
+   "name": "Found Objects",
+   "kind": "kit",
+   "recipe": "recipes/kits/found-objects.json",
+   "source": {
+    "title": "NULL JSFX modal synthesis, kit Found Objects",
+    "author": "Christos Koulaxizis (NULL JSFX)",
+    "licence": "MIT",
+    "repo": "https://github.com/koulaxizis/null-jsfx-sounds",
+    "commit": "85d6847e1ad6d0686f6acfab3c02f3bdc8977f23",
+    "tool": "tools/modal.py"
+   },
+   "files": {
+    "sets/kits/found-objects.flac": "6fb77dee89b1829a11cda26e379db4047f62c88548490b1072f20ca4156ec9c8",
+    "sets/kits/found-objects.txt": "133ebab9a30f5ad216d1d949378813444f831ef7cee623530492947bc9ab1e5f"
+   }
+  },
   "french-horn": {
    "name": "French Horn",
    "kind": "keys",

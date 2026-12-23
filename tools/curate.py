@@ -4,7 +4,10 @@
     tools/curate.py recipes/kits/unruly-sticks.json [--src DIR]
 
 A recipe names a source (a public git repository with a CC0 or CC-BY licence, pinned to a
-commit), the hits or notes to take from it and how to mix their microphones. The script
+commit), the hits or notes to take from it and how to mix their microphones. Two sources are our
+own MIT sounds: one of the NULL JSFX instruments played note by note ("plugin", with ysfx), or
+the modal synthesis of tools/modal.py at a pinned commit of this repository ("tool"; the kit
+Found Objects), whose pads carry a "modal" spec instead of a file. The script
 fetches only the files it needs (a blob-less clone in --src, default ~/.cache/null-jsfx-sounds),
 decodes them with ffmpeg at 44.1 kHz, mixes the microphones to stereo, trims the silence,
 normalises the whole set to a -1 dBFS peak, and writes
@@ -113,6 +116,21 @@ class RenderSource:
         args = [self.exe, self.path, str(note), str(vel), str(seconds)]
         args += [f"{k}={v}" for k, v in sorted(sliders.items(), key=lambda kv: int(kv[0]))]
         return np.frombuffer(run(args).stdout, dtype="<f8").reshape(-1, 2).copy()
+
+
+class ModalSource:
+    """Our own modal synthesis (tools/modal.py, MIT) at the commit the recipe pins, so a set
+    rebuilds the same after the tool changes: every pad with "modal" is struck by it."""
+
+    def __init__(self, spec, cache):
+        self.commit = spec["commit"]
+        code = run(["git", "-C", ROOT, "show", f"{self.commit}:{spec['tool']}"]).stdout.decode()
+        scope = {"__name__": "modal_" + self.commit[:12]}
+        exec(compile(code, f"{spec['tool']}@{self.commit[:12]}", "exec"), scope)
+        self.strike = scope["strike"]
+
+    def render(self, spec, vel, rr, seconds):
+        return self.strike(spec, vel, rr, seconds)
 
 
 def mic_of(path, pattern):
@@ -262,6 +280,15 @@ def collect_kit(recipe, src, mics):
         vls, rrs = pad.get("vl", [None]), pad.get("rr", [None])
         for li, (vlo, vhi) in enumerate(vel_ranges(len(vls))):
             for ri, rr in enumerate(rrs):
+                if "modal" in pad:
+                    x = src.render(pad["modal"], vls[li] or 127, rr or ri + 1, pad.get("max_s", 3.0) + 1.0)
+                    x = trim(x * 10 ** (pad.get("gain_db", 0.0) / 20), pad.get("max_s", 3.0))
+                    zones.append({"name": pad["name"], "key_lo": pad["key"], "key_hi": pad["key"],
+                                  "root": pad["key"], "vel_lo": vlo, "vel_hi": vhi, "rr": ri + 1,
+                                  "len": len(x), "choke": pad.get("choke", 0),
+                                  "file": f"{pad.get('object', pad['name'])}, velocity {vls[li]}, take {ri + 1}"})
+                    audio.append(x)
+                    continue
                 if "render" in pad:
                     rd = pad["render"]
                     x = src.render(rd.get("note", pad["key"]), vls[li] or 127, pad.get("max_s", 3.0) + 1.0,
@@ -460,6 +487,7 @@ def build(recipe_path, cache, ysfx):
     if lic not in ALLOWED:
         raise SystemExit(f"licence {lic} is not allowed")
     src = (RenderSource(recipe["source"], cache, ysfx) if "plugin" in recipe["source"]
+           else ModalSource(recipe["source"], cache) if "tool" in recipe["source"]
            else Source(recipe["source"], cache))
     mics = recipe.get("mics", {})
     if recipe["kind"] == "keys":
