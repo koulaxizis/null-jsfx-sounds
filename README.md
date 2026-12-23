@@ -9,5 +9,7 @@ commercial or "royalty-free" sample packs, whose licences forbid redistribution.
 - `recipes/`: how each set is made from its source, pinned to a commit.
 - `sources.json`: the licence ledger, with the checksum of every file.
 - `tools/curate.py`: builds a set from its recipe; `tools/check.py`: the CI check of the ledger.
+- `tools/modal.py`: the modal synthesis of the kit Found Objects (household objects struck,
+  every sound computed, nothing recorded; MIT).
 
 The tools are MIT. Each set keeps the licence of its source (`sources.json`).

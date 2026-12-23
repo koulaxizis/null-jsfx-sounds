@@ -7,7 +7,7 @@
   "author": "Christos Koulaxizis (NULL JSFX)",
   "licence": "MIT",
   "repo": "https://github.com/koulaxizis/null-jsfx-sounds",
-  "commit": "PENDING",
+  "commit": "85d6847e1ad6d0686f6acfab3c02f3bdc8977f23",
   "tool": "tools/modal.py"
  },
  "budget_s": 200,
