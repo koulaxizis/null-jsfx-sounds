@@ -82,7 +82,7 @@ def _channel(spec, v, rng, n, ch_offset):
         a *= v ** (bright * np.log2(1.0 + f / 600.0) * 0.5)
         t60v = t60 * (0.85 + 0.15 * v)
         env = np.exp(-6.907755 * t / max(1e-3, t60v))
-        out += a * env * np.sin(2 * np.pi * f * phase_bend + rng.uniform(0, 2 * np.pi))
+        out += a * env * np.sin(2 * np.pi * f * phase_bend + rng.uniform(-0.3, 0.3))
     nz = spec.get("noise")
     if nz:
         lo, hi, amp, t60 = nz
