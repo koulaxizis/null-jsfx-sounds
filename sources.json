@@ -195,6 +195,108 @@
     "sets/keys/pizz-bass.txt": "9a43804894dab8d6b070120556a115e759ca40b0cd24cdccb48045273f4c2d08"
    }
   },
+  "pocket-ambient": {
+   "name": "Pocket Ambient",
+   "kind": "kit",
+   "recipe": "recipes/kits/pocket-ambient.json",
+   "source": {
+    "title": "NULL Drum Machine, preset Pocket Ambient (kit Minimal), one of the Pocket Kits",
+    "author": "Christos Koulaxizis (NULL JSFX)",
+    "licence": "MIT",
+    "repo": "https://github.com/koulaxizis/null-jsfx",
+    "commit": "2171798cce19ffd61f1114d17c857b2e42d22cef",
+    "plugin": "DATA/Effects/null_jsfx/drum_machine.jsfx"
+   },
+   "files": {
+    "sets/kits/pocket-ambient.flac": "5d8d745b8cdfaa6307f7a708367f40bf8277783f36f4758660103787a956b5ed",
+    "sets/kits/pocket-ambient.txt": "e5db1d22cc15bcd2fd7bd61c77be444d7ea2df97570dee6fe7b26dcdca8509ee"
+   }
+  },
+  "pocket-epirus": {
+   "name": "Pocket Epirus",
+   "kind": "kit",
+   "recipe": "recipes/kits/pocket-epirus.json",
+   "source": {
+    "title": "NULL Drum Machine, preset Pocket Epirus (kit Vintage), one of the Pocket Kits",
+    "author": "Christos Koulaxizis (NULL JSFX)",
+    "licence": "MIT",
+    "repo": "https://github.com/koulaxizis/null-jsfx",
+    "commit": "2171798cce19ffd61f1114d17c857b2e42d22cef",
+    "plugin": "DATA/Effects/null_jsfx/drum_machine.jsfx"
+   },
+   "files": {
+    "sets/kits/pocket-epirus.flac": "19ae7adcdc9e00e63a47bf0d60b3832ef754fd00d01e50d267bf0ae1c79f12da",
+    "sets/kits/pocket-epirus.txt": "988321080373480371466aa474566ebb9f10ce6d81b090c89515ba2891ec801b"
+   }
+  },
+  "pocket-house": {
+   "name": "Pocket House",
+   "kind": "kit",
+   "recipe": "recipes/kits/pocket-house.json",
+   "source": {
+    "title": "NULL Drum Machine, preset Pocket House (kit Punch Box), one of the Pocket Kits",
+    "author": "Christos Koulaxizis (NULL JSFX)",
+    "licence": "MIT",
+    "repo": "https://github.com/koulaxizis/null-jsfx",
+    "commit": "2171798cce19ffd61f1114d17c857b2e42d22cef",
+    "plugin": "DATA/Effects/null_jsfx/drum_machine.jsfx"
+   },
+   "files": {
+    "sets/kits/pocket-house.flac": "f3d95ed2005052826419973534fc38094855087ab2f7f90d1179ac5870b259ca",
+    "sets/kits/pocket-house.txt": "ed230e91c2e7091fe51f47c0394e7ba25805b6d056844c2a1dc0741b9fac78b0"
+   }
+  },
+  "pocket-laiko": {
+   "name": "Pocket Laiko",
+   "kind": "kit",
+   "recipe": "recipes/kits/pocket-laiko.json",
+   "source": {
+    "title": "NULL Drum Machine, preset Pocket Laiko (kit Vintage), one of the Pocket Kits",
+    "author": "Christos Koulaxizis (NULL JSFX)",
+    "licence": "MIT",
+    "repo": "https://github.com/koulaxizis/null-jsfx",
+    "commit": "2171798cce19ffd61f1114d17c857b2e42d22cef",
+    "plugin": "DATA/Effects/null_jsfx/drum_machine.jsfx"
+   },
+   "files": {
+    "sets/kits/pocket-laiko.flac": "8d95efb4c9c19dfbaf717886d26911c397c6df9b109f959e9c23024ae6097d59",
+    "sets/kits/pocket-laiko.txt": "3b83da0ad8300edd4b42655dd3a73c94b1cd6c04e79b20ae435f01df9d01548b"
+   }
+  },
+  "pocket-lofi": {
+   "name": "Pocket Lo-Fi",
+   "kind": "kit",
+   "recipe": "recipes/kits/pocket-lofi.json",
+   "source": {
+    "title": "NULL Drum Machine, preset Pocket Lo-Fi (kit Lo-Fi Dust), one of the Pocket Kits",
+    "author": "Christos Koulaxizis (NULL JSFX)",
+    "licence": "MIT",
+    "repo": "https://github.com/koulaxizis/null-jsfx",
+    "commit": "2171798cce19ffd61f1114d17c857b2e42d22cef",
+    "plugin": "DATA/Effects/null_jsfx/drum_machine.jsfx"
+   },
+   "files": {
+    "sets/kits/pocket-lofi.flac": "67978929cd55dc5f24f2292d76d35b0d712d128c0488ae7dfd551ea5e8f6fa97",
+    "sets/kits/pocket-lofi.txt": "92debd6ce260e78f48a0e4ecb91910ba9c173b087b280dbe7b81fc377b7eb055"
+   }
+  },
+  "pocket-trap": {
+   "name": "Pocket Trap",
+   "kind": "kit",
+   "recipe": "recipes/kits/pocket-trap.json",
+   "source": {
+    "title": "NULL Drum Machine, preset Pocket Trap (kit Deep Boom), one of the Pocket Kits",
+    "author": "Christos Koulaxizis (NULL JSFX)",
+    "licence": "MIT",
+    "repo": "https://github.com/koulaxizis/null-jsfx",
+    "commit": "2171798cce19ffd61f1114d17c857b2e42d22cef",
+    "plugin": "DATA/Effects/null_jsfx/drum_machine.jsfx"
+   },
+   "files": {
+    "sets/kits/pocket-trap.flac": "24ccebfe6475a124a5e2d29018fd0adcbe1c162eb5306497183f8b76ebfef335",
+    "sets/kits/pocket-trap.txt": "e6c5a30c5e0d60da58a6715c63230c65da822c11f288e32049c32bc54b4db95d"
+   }
+  },
   "punch-box": {
    "name": "Punch Box",
    "kind": "kit",

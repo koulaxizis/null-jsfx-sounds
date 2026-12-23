@@ -9,7 +9,7 @@ CC0 and MIT sources are credited too, with thanks.
 - **Black and Green Guitars** by Karoryfer Samples, CC0-1.0 (https://github.com/sfzinstruments/karoryfer.black-and-green-guitars): Green Guitar
 - **Legato Vocal Tutorial** by SFZ Instruments, CC0-1.0 (https://github.com/sfzinstruments/legato_vocal_tutorial): Voice Ah
 - **Meatbass** by Karoryfer Samples, CC0-1.0 (https://github.com/sfzinstruments/karoryfer.meatbass): Pizz Bass
-- **NULL Drum Machine** by Christos Koulaxizis (NULL JSFX), MIT (https://github.com/koulaxizis/null-jsfx): Deep Boom, Lo-Fi Dust, Punch Box, Vintage Box
+- **NULL Drum Machine** by Christos Koulaxizis (NULL JSFX), MIT (https://github.com/koulaxizis/null-jsfx): Deep Boom, Lo-Fi Dust, Pocket Ambient, Pocket Epirus, Pocket House, Pocket Laiko, Pocket Lo-Fi, Pocket Trap, Punch Box, Vintage Box
 - **Osiris Piano** by SFZ Instruments, CC0-1.0 (https://github.com/sfzinstruments/Osiris_Piano): Concert Grand
 - **Salamander Grand Piano v3** by Alexander Holm, CC-BY-3.0 (https://github.com/sfzinstruments/SalamanderGrandPiano): Salamander Grand
 - **Scarypiano** by Karoryfer Samples, CC0-1.0 (https://github.com/sfzinstruments/karoryfer.scarypiano): Scary Piano
